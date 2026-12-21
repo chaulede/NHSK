@@ -42,7 +42,7 @@
       --t4: #DC2626;
       --t0: #64748B;
       /* Dynamic global zoom root */
-      --zoom: 1.15;
+      --zoom: 1.25;
       --radius: 16px;
       --radius-sm: 10px;
       --shadow-sm: 0 2px 10px rgba(27, 59, 75, 0.045);
@@ -107,7 +107,8 @@
       box-shadow: 0 2px 12px rgba(27, 59, 75, 0.035);
     }
     .topbar-inner {
-      max-width: 1420px;
+      max-width: 1580px;
+      width: 96vw;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -373,9 +374,18 @@
     .toggle-pill.on-l1 .dot { background: var(--vermilion); }
 
     .stage {
-      max-width: 1380px;
+      max-width: 1580px;
+      width: 96vw;
       margin: 0 auto;
-      padding: 18px 20px 80px;
+      padding: 14px 16px 80px;
+    }
+    body.big-screen-mode {
+      --zoom: 1.42;
+    }
+    body.big-screen-mode .topbar-inner,
+    body.big-screen-mode .stage {
+      max-width: 98vw;
+      width: 98vw;
     }
     .card {
       background: var(--surface);
@@ -405,7 +415,7 @@
        ===================================================================== */
     .py-text {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      font-size: 0.92rem;
+      font-size: 1.02rem;
       font-weight: 600;
       letter-spacing: 0.005em;
       line-height: 1.45;
@@ -439,7 +449,7 @@
       font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
       font-weight: 700;
       color: var(--ink);
-      font-size: 1.18rem;
+      font-size: 1.38rem;
       line-height: 1.5;
     }
     .chunk-sep {
@@ -465,7 +475,7 @@
 
     .en-note {
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.93rem;
       font-weight: 500;
       line-height: 1.45;
       margin-top: 4px;
@@ -522,15 +532,15 @@
       margin-bottom: 12px;
     }
     .slide-wrap {
-      max-width: 1180px;
+      max-width: 1460px;
       margin: 0 auto;
     }
     .slide-stage {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 30px 42px;
-      min-height: 410px;
+      padding: 22px 34px;
+      min-height: 360px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -542,8 +552,8 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 10px;
-      padding: 26px 8px;
+      gap: 8px;
+      padding: 16px 8px;
       flex: 1;
     }
     .slide-vocab-grid {
@@ -686,13 +696,13 @@
       margin-bottom: 14px;
     }
     .hz-chip {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      font-size: 1.32rem;
+      font-size: 1.55rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -737,7 +747,7 @@
     .hz-part-box.radical { border-color: #93C5FD; background: #EFF6FF; }
     .hz-part-box.phonetic { border-color: #F2C9BC; background: #FFF5F2; }
     .hz-part-box.picto { border-color: #BBF7D0; background: #ECFDF3; }
-    .hz-part-glyph { font-size: 2.8rem; font-weight: 800; line-height: 1.1; color: var(--ink); }
+    .hz-part-glyph { font-size: 3.35rem; font-weight: 800; line-height: 1.1; color: var(--ink); }
     .hz-split-stage.merged { gap: 2px; }
     .hz-split-stage.merged .hz-part-box {
       border-color: transparent;
@@ -782,16 +792,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 13px 16px;
+      gap: 12px;
+      padding: 15px 18px;
       border-radius: 14px;
       border: 2px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       cursor: pointer;
       text-align: left;
+      font-size: 1.05rem;
       transition: all 0.15s ease;
-      min-height: 62px;
+      min-height: 70px;
     }
     .match-card:hover:not(:disabled) { border-color: #C9BFAE; background: var(--paper-tray-soft); }
     .match-card.selected {
@@ -897,14 +908,14 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      padding: 8px 16px;
+      padding: 10px 18px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.24rem;
       color: var(--ink);
-      min-width: 68px;
+      min-width: 78px;
     }
     .formula-slot.fixed {
       background: var(--vermilion);
@@ -930,14 +941,14 @@
       min-width: 64px;
       text-align: center;
     }
-    .gloss-zh { font-size: 1.18rem; font-weight: 800; color: var(--ink); }
+    .gloss-zh { font-size: 1.35rem; font-weight: 800; color: var(--ink); }
     .gloss-py {
       font-family: 'Inter', -apple-system, sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.88rem;
       font-weight: 600;
       margin-top: 2px;
     }
-    .gloss-tr { font-size: 0.74rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .gloss-tr { font-size: 0.82rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
     .builder-slot {
       min-width: 78px;
       min-height: 54px;
@@ -966,8 +977,8 @@
        ===================================================================== */
     .sp-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+      gap: 20px;
       align-items: start;
     }
     .svg-box {
@@ -1202,7 +1213,7 @@
         </div>
         <div class="zoom-pill" title="Adjust global display scale (+/-)">
           <button onclick="adjustZoom(-0.05)" aria-label="Zoom out">A-</button>
-          <span id="zoom-val" class="zoom-val">115%</span>
+          <span id="zoom-val" class="zoom-val">125%</span>
           <button onclick="adjustZoom(0.05)" aria-label="Zoom in">A+</button>
         </div>
       </div>
@@ -1215,6 +1226,7 @@
       </nav>
 
       <div class="top-actions">
+        <button id="btn-bigscreen-toggle" class="btn btn-sm" onclick="toggleBigScreen()" title="Toggle extra-large classroom display (B)">Big Screen</button>
         <button id="btn-pointer-toggle" class="btn btn-sm" onclick="togglePointerBar()">Pointer</button>
         <button class="btn btn-ink btn-sm" onclick="togglePresentMode()">Present (F)</button>
         <select id="lang-select" class="ctrl-select" onchange="setLang(this.value)" title="Explanation language">
@@ -1343,6 +1355,7 @@
         <div class="card-warm"><strong>P</strong> · Red annotation pen</div>
         <div class="card-warm"><strong>C</strong> · Clear annotations</div>
         <div class="card-warm"><strong>F</strong> · Clean Present Mode</div>
+        <div class="card-warm"><strong>B</strong> · Big Screen Toggle</div>
         <div class="card-warm"><strong>+ / -</strong> · Zoom in / out</div>
         <div class="card-warm"><strong>Ctrl + V</strong> · Paste lesson Markdown</div>
       </div>
@@ -1420,7 +1433,7 @@
        SECTION 1: STORAGE KEYS, LANGUAGE META, LEXICON & PINYIN ENGINE
        ------------------------------------------------------------------- */
     const STORE_COURSES = 'hsk_studio_courses_v4';
-    const STORE_PREF = 'hsk_studio_prefs_v4';
+    const STORE_PREF = 'hsk_studio_prefs_v5';
     const STORE_ACTIVE = 'hsk_studio_active_v4';
 
     const L1_LABELS = {
@@ -1433,9 +1446,7 @@
     };
 
     const PINYIN_SYLLABLES = [
-      'zhuang','chuang','shuang','zhuan','chuan','shuan','zhang','chang','shang','zheng','cheng','sheng','zhong','chong','zhuai','chuai','shuai','xiang','jiang','qiang','xiong','jiong','qiong','liang','niang','guang','kuang','huang','zang','cang','sang','zeng','ceng','seng','zong','cong','song','bang','pang','mang','fang','dang','tang','nang','lang','gang','kang','hang','beng','peng','meng','feng','deng','teng','neng','leng','geng','keng','heng','dong','tong','nong','long','gong','kong','hong','bing','ping','ming','ding','ting','ning','ling','jing','qing','xing','bian','pian','mian','dian','tian','nian','lian','jian','qian','xian','biao','piao','miao','diao','tiao','niao','liao','jiao','qiao','xiao','juan','quan','xuan','yuan','zhua','chua','shua','zhui','chui','shui','zhun','chun','shun','zhuo','chuo','shuo','zhai','chai','shai','zhan','chan','shan','zhao','chao','shao','zhei','shei','zhen','chen','shen','zhou','chou','shou','guan','kuan','huan','guai','kuai','huai','duan','tuan','nuan','luan','zuan','cuan','suan','ruan','rang','reng','rong','ruan','ruai','dian','diao','niun','nian','yang','ying','yong','wang','weng','yuex','yuan',
-      'zhi','chi','shi','zha','cha','sha','zhe','che','she','zhu','chu','shu','zai','cai','sai','zan','can','san','zao','cao','sao','zei','zen','cen','sen','zou','cou','sou','zui','cui','sui','zun','cun','sun','zuo','cuo','suo','ran','rao','ren','rou','rui','run','ruo','jia','qia','xia','jie','qie','xie','jiu','qiu','xiu','jin','qin','xin','jue','que','xue','jun','qun','xun','bai','pai','mai','dai','tai','nai','lai','gai','kai','hai','ban','pan','man','fan','dan','tan','nan','lan','gan','kan','han','bao','pao','mao','dao','tao','nao','lao','gao','kao','hao','bei','pei','mei','fei','dei','nei','lei','gei','kei','hei','ben','pen','men','fen','nen','gen','ken','hen','bou','pou','mou','fou','dou','tou','nou','lou','gou','kou','hou','bie','pie','mie','die','tie','nie','lie','diu','niu','liu','nin','gua','kua','hua','gue','kue','hue','gui','kui','hui','gun','kun','hun','guo','kuo','huo','dui','tui','dun','tun','lun','duo','tuo','nuo','luo','wai','wan','wei','wen','yue','yun','yai','yao','yan','yin','you','ang','eng','ong','er',
-      'ba','pa','ma','fa','da','ta','na','la','ga','ka','ha','za','ca','sa','bo','po','mo','fo','de','te','ne','le','ge','ke','he','ze','ce','se','re','bi','pi','mi','di','ti','ni','li','ji','qi','xi','zi','ci','si','ri','bu','pu','mu','fu','du','tu','nu','lu','gu','ku','hu','zu','cu','su','ru','ju','qu','xu','nu','nv','lu','lv','wa','wo','wu','ya','ye','yi','yu','ai','ei','ao','ou','an','en','a','o','e','i','u','v','r'
+      'chuang','shuang','zhuang','chang','cheng','chong','chuai','chuan','guang','huang','jiang','jiong','kuang','liang','niang','qiang','qiong','shang','sheng','shuai','shuan','xiang','xiong','zhang','zheng','zhong','zhuai','zhuan','bang','beng','bian','biao','bing','cang','ceng','chai','chan','chao','chen','chou','chua','chui','chun','chuo','cong','cuan','dang','deng','dian','diao','ding','dong','duan','fang','feng','gang','geng','gong','guai','guan','hang','heng','hong','huai','huan','jian','jiao','jing','juan','kang','keng','kong','kuai','kuan','lang','leng','lian','liao','ling','long','luan','mang','meng','mian','miao','ming','nang','neng','nian','niao','ning','nong','nuan','pang','peng','pian','piao','ping','qian','qiao','qing','quan','rang','reng','rong','ruan','sang','seng','shai','shan','shao','shei','shen','shou','shua','shui','shun','shuo','song','suan','tang','teng','tian','tiao','ting','tong','tuan','wang','weng','xian','xiao','xing','xuan','yang','ying','yong','yuan','zang','zeng','zhai','zhan','zhao','zhei','zhen','zhou','zhua','zhui','zhun','zhuo','zong','zuan','ang','bai','ban','bao','bei','ben','bie','cai','can','cao','cen','cha','che','chi','chu','cou','cui','cun','cuo','dai','dan','dao','dei','die','diu','dou','dui','dun','duo','eng','fan','fei','fen','fou','gai','gan','gao','gei','gen','gou','gua','gui','gun','guo','hai','han','hao','hei','hen','hou','hua','hui','hun','huo','jia','jie','jin','jiu','jue','jun','kai','kan','kao','kei','ken','kou','kua','kui','kun','kuo','lai','lan','lao','lei','lie','liu','lou','lun','luo','mai','man','mao','mei','men','mie','nai','nan','nao','nei','nen','nie','nin','niu','nou','nuo','ong','pai','pan','pao','pei','pen','pie','qia','qie','qin','qiu','que','qun','ran','rao','ren','rou','rui','run','ruo','sai','san','sao','sen','sha','she','shi','shu','sou','sui','sun','suo','tai','tan','tao','tie','tou','tui','tun','tuo','wai','wan','wei','wen','xia','xie','xin','xiu','xue','xun','yan','yao','yin','you','yue','yun','zai','zan','zao','zei','zen','zha','zhe','zhi','zhu','zou','zui','zun','zuo','ai','an','ao','ba','bi','bo','bu','ca','ce','ci','cu','da','de','di','du','ei','en','er','fa','fo','fu','ga','ge','gu','ha','he','hu','ji','ju','ka','ke','ku','la','le','li','lu','lv','ma','mi','mo','mu','na','ne','ni','nu','nv','ou','pa','pi','po','pu','qi','qu','re','ri','ru','sa','se','si','su','ta','te','ti','tu','wa','wo','wu','xi','xu','ya','ye','yi','yu','za','ze','zi','zu','a','e','i','o','r','u','v'
     ].sort((a, b) => b.length - a.length);
 
     const PINYIN_SET = new Set(PINYIN_SYLLABLES);
@@ -1531,99 +1542,93 @@
 
     /* Extended mini lexicon for accurate Chinese->Pinyin and English annotations */
     const HSK_MINI_LEX = {
-      // Names
-      '王一雪': { py:'Wáng Yīxuě', en:'Wang Yixue' }, '一雪姐': { py:'Yīxuě-jiě', en:'Sister Yixue' },
-      '白家月': { py:'Bái Jiāyuè', en:'Bai Jiayue' }, '家月': { py:'Jiāyuè', en:'Jiayue' },
-      '李文': { py:'Lǐ Wén', en:'Li Wen' }, '刘明': { py:'Liú Míng', en:'Liu Ming' },
-      '杨同乐': { py:'Yáng Tónglè', en:'Yang Tongle' }, '王一飞': { py:'Wáng Yīfēi', en:'Wang Yifei' },
-      // Restaurant lesson & common compounds
-      '菜单': { py:'càidān', en:'menu' }, '又': { py:'yòu', en:'and / again' }, '饿': { py:'è', en:'hungry' },
-      '渴': { py:'kě', en:'thirsty' }, '客气': { py:'kèqi', en:'polite' }, '别客气': { py:'bié kèqi', en:'don’t be shy' },
-      '饮料': { py:'yǐnliào', en:'drink' }, '好久': { py:'hǎojiǔ', en:'a long time' }, '绿茶': { py:'lǜchá', en:'green tea' },
-      '中国茶': { py:'Zhōngguó chá', en:'Chinese tea' }, '中国菜': { py:'Zhōngguó cài', en:'Chinese food' },
-      '中国': { py:'Zhōngguó', en:'China' }, '饺子': { py:'jiǎozi', en:'dumplings' }, '包子': { py:'bāozi', en:'steamed buns' },
-      '面条儿': { py:'miàntiáor', en:'noodles' }, '面条': { py:'miàntiáo', en:'noodles' }, '饭馆': { py:'fànguǎn', en:'restaurant' },
-      '点菜': { py:'diǎncài', en:'order food' }, '多点儿': { py:'duō diǎnr', en:'order more' }, '点儿': { py:'diǎnr', en:'a little' },
-      '没问题': { py:'méi wèntí', en:'no problem' }, '问题': { py:'wèntí', en:'problem' }, '谢谢': { py:'xièxie', en:'thanks' },
-      '都可以': { py:'dōu kěyǐ', en:'anything is fine' }, '可以': { py:'kěyǐ', en:'can / okay' }, '这么远': { py:'zhème yuǎn', en:'so far' },
-      '这么': { py:'zhème', en:'so' }, '现在': { py:'xiànzài', en:'now' }, '真是': { py:'zhēnshì', en:'truly is' },
-      '还': { py:'hái', en:'still / also' }, '看看': { py:'kànkan', en:'take a look' }, '什么': { py:'shénme', en:'what' },
-      '你们': { py:'nǐmen', en:'you (pl.)' }, '他们': { py:'tāmen', en:'they' }, '我们': { py:'wǒmen', en:'we' },
-      '咱们': { py:'zánmen', en:'we (incl.)' }, '哪儿': { py:'nǎr', en:'where' }, '这里': { py:'zhèlǐ', en:'here' },
-      '那里': { py:'nàlǐ', en:'there' }, '女孩儿': { py:'nǚháir', en:'girl' }, '女孩': { py:'nǚhái', en:'girl' },
-      '漂亮': { py:'piàoliang', en:'pretty' }, '便宜': { py:'piányi', en:'cheap' }, '好吃': { py:'hǎochī', en:'delicious' },
-      '干净': { py:'gānjìng', en:'clean' }, '新家': { py:'xīnjiā', en:'new home' }, '超市': { py:'chāoshì', en:'supermarket' },
-      '汉字': { py:'Hànzì', en:'Chinese characters' }, '写得': { py:'xiě de', en:'write (manner)' }, '很快': { py:'hěn kuài', en:'very fast' },
-      '东西': { py:'dōngxi', en:'things' }, '买东西': { py:'mǎi dōngxi', en:'shop' }, '吃饭': { py:'chīfàn', en:'eat a meal' },
-      '在家': { py:'zài jiā', en:'at home' }, '在家吃饭': { py:'zài jiā chīfàn', en:'eat at home' },
-      '在饭馆吃饭': { py:'zài fànguǎn chīfàn', en:'eat at a restaurant' }, '在饭馆': { py:'zài fànguǎn', en:'at a restaurant' },
-      '又饿又渴': { py:'yòu è yòu kě', en:'both hungry and thirsty' }, '又高又漂亮': { py:'yòu gāo yòu piàoliang', en:'tall and pretty' },
-      '又便宜又好吃': { py:'yòu piányi yòu hǎochī', en:'cheap and delicious' }, '又大又干净': { py:'yòu dà yòu gānjìng', en:'big and clean' },
-      '又快又漂亮': { py:'yòu kuài yòu piàoliang', en:'fast and neat' }, '又多又便宜': { py:'yòu duō yòu piányi', en:'plentiful and cheap' },
-      '又大又好': { py:'yòu dà yòu hǎo', en:'big and good' },
-      '菜单上': { py:'càidān shang', en:'on the menu' }, '很饿': { py:'hěn è', en:'very hungry' }, '很渴': { py:'hěn kě', en:'very thirsty' },
-      '口渴': { py:'kǒukě', en:'thirsty' }, '客人': { py:'kèrén', en:'guest' }, '生气': { py:'shēngqì', en:'angry' },
-      '饮水': { py:'yǐnshuǐ', en:'drinking water' }, '简单': { py:'jiǎndān', en:'simple' }, '账单': { py:'zhàngdān', en:'bill' },
-      '买菜': { py:'mǎi cài', en:'buy groceries' }, '多久': { py:'duōjiǔ', en:'how long' }, '很久': { py:'hěnjiǔ', en:'a long time' },
-      // Lesson 4-2 & 4-1 compounds
-      '假期': { py:'jiàqī', en:'vacation' }, '放假': { py:'fàngjià', en:'have a holiday' }, '海': { py:'hǎi', en:'sea' },
-      '海边': { py:'hǎibiān', en:'seaside' }, '草原': { py:'cǎoyuán', en:'grassland' }, '主意': { py:'zhǔyi', en:'idea' },
-      '骑': { py:'qí', en:'ride' }, '骑马': { py:'qímǎ', en:'ride a horse' }, '马': { py:'mǎ', en:'horse' },
-      '羊': { py:'yáng', en:'sheep' }, '羊肉': { py:'yángròu', en:'mutton' }, '牛': { py:'niú', en:'cattle / cow' },
-      '牛和羊': { py:'niú hé yáng', en:'cattle and sheep' }, '牛奶': { py:'niúnǎi', en:'milk' }, '月亮': { py:'yuèliang', en:'moon' },
-      '看月亮': { py:'kàn yuèliang', en:'watch the moon' }, '吃羊肉': { py:'chī yángròu', en:'eat mutton' },
-      '一定': { py:'yídìng', en:'certainly' }, '一点儿': { py:'yìdiǎnr', en:'a bit / at all' }, '有点儿': { py:'yóudiǎnr', en:'a bit' },
-      '有意思': { py:'yǒu yìsi', en:'interesting' }, '怎么': { py:'zěnme', en:'how' }, '怎么样': { py:'zěnmeyàng', en:'how about' },
-      '星期六': { py:'xīngqīliù', en:'Saturday' }, '上午': { py:'shàngwǔ', en:'morning' }, '十点一刻': { py:'shí diǎn yíkè', en:'10:15' },
-      '一刻': { py:'yíkè', en:'quarter hour' }, '起飞': { py:'qǐfēi', en:'take off' }, '机票': { py:'jīpiào', en:'plane ticket' },
-      '宾馆': { py:'bīnguǎn', en:'hotel' }, '特别': { py:'tèbié', en:'special' }, '别的': { py:'biéde', en:'other' },
-      '别忘了': { py:'bié wàngle', en:'don’t forget' }, '一样': { py:'yíyàng', en:'the same' }, '不一样': { py:'bù yíyàng', en:'different' },
-      '相机': { py:'xiàngjī', en:'camera' }, '新相机': { py:'xīn xiàngjī', en:'new camera' }, '新买的相机': { py:'xīn mǎi de xiàngjī', en:'newly bought camera' },
-      '行李': { py:'xíngli', en:'luggage' }, '准备行李': { py:'zhǔnbèi xíngli', en:'pack luggage' }, '准备': { py:'zhǔnbèi', en:'prepare' },
-      '出门': { py:'chūmén', en:'step out' }, '看见': { py:'kànjiàn', en:'see' }, '这个': { py:'zhège', en:'this' },
-      '那个': { py:'nàge', en:'that' }, '这家': { py:'zhè jiā', en:'this (hotel)' }, '房间': { py:'fángjiān', en:'room' },
-      '衣服': { py:'yīfu', en:'clothes' }, '电影': { py:'diànyǐng', en:'movie' }, '兴趣': { py:'xìngqù', en:'interest' },
-      '打球': { py:'dǎ qiú', en:'play ball' }, '搬家': { py:'bānjiā', en:'move house' }, '着急': { py:'zháojí', en:'anxious' },
-      '时间': { py:'shíjiān', en:'time' }, '喜欢': { py:'xǐhuan', en:'like' }, '因为': { py:'yīnwèi', en:'because' },
-      '而且': { py:'érqiě', en:'moreover' }, '打算': { py:'dǎsuàn', en:'plan to' }, '不会': { py:'bú huì', en:'won’t' },
-      '买好': { py:'mái hǎo', en:'bought' }, '选好': { py:'xuán hǎo', en:'chosen' }, '假期计划': { py:'jiàqī jìhuà', en:'vacation plan' },
-      '海边有点儿冷': { py:'hǎibiān yóudiǎnr lěng', en:'seaside is chilly' }, '去草原': { py:'qù cǎoyuán', en:'go to grassland' },
-      '宾馆特别': { py:'bīnguǎn tèbié', en:'special hotel' }, '十点一刻起飞': { py:'shí diǎn yíkè qǐfēi', en:'departs at 10:15' },
-      '都不一样': { py:'dōu bù yíyàng', en:'all different' }, '杯子': { py:'bēizi', en:'cup' }, '国家': { py:'guójiā', en:'country' },
-      '咖啡': { py:'kāfēi', en:'coffee' }, '手机': { py:'shǒujī', en:'phone' }, '朋友': { py:'péngyou', en:'friend' },
-      '今天': { py:'jīntiān', en:'today' }, '学习': { py:'xuéxí', en:'study' }, '正在': { py:'zhèngzài', en:'be doing' },
-      '怎么': { py:'zěnme', en:'how' }, '觉得': { py:'juéde', en:'feel / think' }, '认识': { py:'rènshi', en:'know' },
-      '上个月': { py:'shàng ge yuè', en:'last month' }, '这个星期': { py:'zhège xīngqī', en:'this week' }, '没有': { py:'méiyǒu', en:'don’t have' },
-      '看过': { py:'kànguo', en:'have watched' }, '一个': { py:'yí gè', en:'one' }, '一件': { py:'yí jiàn', en:'one (clothes)' },
-      '不想': { py:'bù xiǎng', en:'don’t want' }, '一点': { py:'yìdiǎn', en:'a little' }, '冷': { py:'lěng', en:'cold' },
-      '贵': { py:'guì', en:'expensive' }, '太忙': { py:'tài máng', en:'too busy' }, '忙': { py:'máng', en:'busy' },
-      '玩': { py:'wán', en:'have fun' }, '住': { py:'zhù', en:'stay' }, '找': { py:'zhǎo', en:'find' }, '去': { py:'qù', en:'go' },
-      '吃': { py:'chī', en:'eat' }, '喝': { py:'hē', en:'drink' }, '看': { py:'kàn', en:'look' }, '点': { py:'diǎn', en:'order' },
-      '飞': { py:'fēi', en:'fly' }, '远': { py:'yuǎn', en:'far' }, '想': { py:'xiǎng', en:'want' }, '说': { py:'shuō', en:'say' },
-      '好': { py:'hǎo', en:'good' }, '大': { py:'dà', en:'big' }, '小': { py:'xiǎo', en:'small' }, '多': { py:'duō', en:'many' },
-      '少': { py:'shǎo', en:'few' }, '快': { py:'kuài', en:'fast' }, '高': { py:'gāo', en:'tall' }, '新': { py:'xīn', en:'new' },
-      '菜': { py:'cài', en:'dish' }, '茶': { py:'chá', en:'tea' }, '书': { py:'shū', en:'book' }, '钱': { py:'qián', en:'money' },
-      '别': { py:'bié', en:'don’t' }, '跟': { py:'gēn', en:'with' }, '也': { py:'yě', en:'also' }, '都': { py:'dōu', en:'all' },
-      '不': { py:'bù', en:'not' }, '没': { py:'méi', en:'not (have)' }, '的': { py:'de', en:'of / ’s' }, '了': { py:'le', en:'(aspect)' },
-      '吗': { py:'ma', en:'(question)' }, '吧': { py:'ba', en:'(suggestion)' }, '啊': { py:'a', en:'(softener)' },
+      '王一雪': { py:'Wáng Yīxuě', en:'Wang Yixue' }, '一雪姐': { py:'Yīxuě-jiě', en:'Sister Yixue' }, '白家月': { py:'Bái Jiāyuè', en:'Bai Jiayue' }, '家月': { py:'Jiāyuè', en:'Jiayue' },
+      '李文': { py:'Lǐ Wén', en:'Li Wen' }, '刘明': { py:'Liú Míng', en:'Liu Ming' }, '杨同乐': { py:'Yáng Tónglè', en:'Yang Tongle' }, '王一飞': { py:'Wáng Yīfēi', en:'Wang Yifei' },
+      '菜单': { py:'càidān', en:'menu' }, '又': { py:'yòu', en:'and / again' }, '饿': { py:'è', en:'hungry' }, '渴': { py:'kě', en:'thirsty' },
+      '客气': { py:'kèqi', en:'polite' }, '别客气': { py:'bié kèqi', en:'don’t be shy' }, '饮料': { py:'yǐnliào', en:'drink' }, '好久': { py:'hǎojiǔ', en:'a long time' },
+      '绿茶': { py:'lǜchá', en:'green tea' }, '中国茶': { py:'Zhōngguó chá', en:'Chinese tea' }, '中国菜': { py:'Zhōngguó cài', en:'Chinese food' }, '中国': { py:'Zhōngguó', en:'China' },
+      '饺子': { py:'jiǎozi', en:'dumplings' }, '包子': { py:'bāozi', en:'steamed buns' }, '面条儿': { py:'miàntiáor', en:'noodles' }, '面条': { py:'miàntiáo', en:'noodles' },
+      '饭馆': { py:'fànguǎn', en:'restaurant' }, '点菜': { py:'diǎncài', en:'order food' }, '多点儿': { py:'duō diǎnr', en:'order more' }, '点儿': { py:'diǎnr', en:'a little' },
+      '没问题': { py:'méi wèntí', en:'no problem' }, '问题': { py:'wèntí', en:'problem' }, '谢谢': { py:'xièxie', en:'thanks' }, '都可以': { py:'dōu kěyǐ', en:'anything is fine' },
+      '可以': { py:'kěyǐ', en:'can / okay' }, '这么远': { py:'zhème yuǎn', en:'so far' }, '这么': { py:'zhème', en:'so' }, '现在': { py:'xiànzài', en:'now' },
+      '真是': { py:'zhēnshì', en:'truly is' }, '还': { py:'hái', en:'still / also' }, '看看': { py:'kànkan', en:'take a look' }, '什么': { py:'shénme', en:'what' },
+      '你们': { py:'nǐmen', en:'you (pl.)' }, '他们': { py:'tāmen', en:'they' }, '我们': { py:'wǒmen', en:'we' }, '咱们': { py:'zánmen', en:'we (incl.)' },
+      '哪儿': { py:'nǎr', en:'where' }, '这里': { py:'zhèlǐ', en:'here' }, '那里': { py:'nàlǐ', en:'there' }, '女孩儿': { py:'nǚháir', en:'girl' },
+      '女孩': { py:'nǚhái', en:'girl' }, '漂亮': { py:'piàoliang', en:'pretty' }, '便宜': { py:'piányi', en:'cheap' }, '好吃': { py:'hǎochī', en:'delicious' },
+      '干净': { py:'gānjìng', en:'clean' }, '新家': { py:'xīnjiā', en:'new home' }, '超市': { py:'chāoshì', en:'supermarket' }, '汉字': { py:'Hànzì', en:'Chinese characters' },
+      '写得': { py:'xiě de', en:'write (manner)' }, '很快': { py:'hěn kuài', en:'very fast' }, '东西': { py:'dōngxi', en:'things' }, '买东西': { py:'mǎi dōngxi', en:'shop' },
+      '吃饭': { py:'chīfàn', en:'eat a meal' }, '在家': { py:'zài jiā', en:'at home' }, '在家吃饭': { py:'zài jiā chīfàn', en:'eat at home' }, '在饭馆吃饭': { py:'zài fànguǎn chīfàn', en:'eat at a restaurant' },
+      '在饭馆': { py:'zài fànguǎn', en:'at a restaurant' }, '又饿又渴': { py:'yòu è yòu kě', en:'both hungry and thirsty' }, '又高又漂亮': { py:'yòu gāo yòu piàoliang', en:'tall and pretty' }, '又便宜又好吃': { py:'yòu piányi yòu hǎochī', en:'cheap and delicious' },
+      '又大又干净': { py:'yòu dà yòu gānjìng', en:'big and clean' }, '又快又漂亮': { py:'yòu kuài yòu piàoliang', en:'fast and neat' }, '又多又便宜': { py:'yòu duō yòu piányi', en:'plentiful and cheap' }, '又大又好': { py:'yòu dà yòu hǎo', en:'big and good' },
+      '菜单上': { py:'càidān shang', en:'on the menu' }, '很饿': { py:'hěn è', en:'very hungry' }, '很渴': { py:'hěn kě', en:'very thirsty' }, '口渴': { py:'kǒukě', en:'thirsty' },
+      '客人': { py:'kèrén', en:'guest' }, '生气': { py:'shēngqì', en:'angry' }, '饮水': { py:'yǐnshuǐ', en:'drinking water' }, '简单': { py:'jiǎndān', en:'simple' },
+      '账单': { py:'zhàngdān', en:'bill' }, '买菜': { py:'mǎi cài', en:'buy groceries' }, '多久': { py:'duōjiǔ', en:'how long' }, '很久': { py:'hěnjiǔ', en:'a long time' },
+      '假期': { py:'jiàqī', en:'vacation' }, '放假': { py:'fàngjià', en:'have a holiday' }, '海': { py:'hǎi', en:'sea' }, '海边': { py:'hǎibiān', en:'seaside' },
+      '草原': { py:'cǎoyuán', en:'grassland' }, '主意': { py:'zhǔyi', en:'idea' }, '骑': { py:'qí', en:'ride' }, '骑马': { py:'qímǎ', en:'ride a horse' },
+      '马': { py:'mǎ', en:'horse' }, '羊': { py:'yáng', en:'sheep' }, '羊肉': { py:'yángròu', en:'mutton' }, '牛': { py:'niú', en:'cattle / cow' },
+      '牛和羊': { py:'niú hé yáng', en:'cattle and sheep' }, '牛奶': { py:'niúnǎi', en:'milk' }, '月亮': { py:'yuèliang', en:'moon' }, '看月亮': { py:'kàn yuèliang', en:'watch the moon' },
+      '吃羊肉': { py:'chī yángròu', en:'eat mutton' }, '一定': { py:'yīdìng', en:'certainly' }, '一点儿': { py:'yīdiǎnr', en:'a bit / at all' }, '有点儿': { py:'yǒudiǎnr', en:'a bit' },
+      '有意思': { py:'yǒu yìsi', en:'interesting' }, '怎么': { py:'zěnme', en:'how' }, '怎么样': { py:'zěnmeyàng', en:'how about' }, '星期六': { py:'xīngqīliù', en:'Saturday' },
+      '上午': { py:'shàngwǔ', en:'morning' }, '十点一刻': { py:'shí diǎn yíkè', en:'10:15' }, '一刻': { py:'yīkè', en:'quarter hour' }, '起飞': { py:'qǐfēi', en:'take off' },
+      '机票': { py:'jīpiào', en:'plane ticket' }, '宾馆': { py:'bīnguǎn', en:'hotel' }, '特别': { py:'tèbié', en:'special' }, '别的': { py:'biéde', en:'other' },
+      '别忘了': { py:'bié wàngle', en:'don’t forget' }, '一样': { py:'yīyàng', en:'the same' }, '不一样': { py:'bù yīyàng', en:'different' }, '相机': { py:'xiàngjī', en:'camera' },
+      '新相机': { py:'xīn xiàngjī', en:'new camera' }, '新买的相机': { py:'xīn mǎi de xiàngjī', en:'newly bought camera' }, '行李': { py:'xíngli', en:'luggage' }, '准备行李': { py:'zhǔnbèi xíngli', en:'pack luggage' },
+      '准备': { py:'zhǔnbèi', en:'prepare' }, '出门': { py:'chūmén', en:'step out' }, '看见': { py:'kànjiàn', en:'see' }, '这个': { py:'zhège', en:'this' },
+      '那个': { py:'nàge', en:'that' }, '这家': { py:'zhè jiā', en:'this (hotel)' }, '房间': { py:'fángjiān', en:'room' }, '衣服': { py:'yīfu', en:'clothes' },
+      '电影': { py:'diànyǐng', en:'movie' }, '兴趣': { py:'xìngqù', en:'interest' }, '打球': { py:'dǎ qiú', en:'play ball' }, '搬家': { py:'bānjiā', en:'move house' },
+      '着急': { py:'zháojí', en:'anxious' }, '时间': { py:'shíjiān', en:'time' }, '喜欢': { py:'xǐhuan', en:'like' }, '因为': { py:'yīnwèi', en:'because' },
+      '而且': { py:'érqiě', en:'moreover' }, '打算': { py:'dǎsuàn', en:'plan to' }, '不会': { py:'bù huì', en:'won’t' }, '买好': { py:'mǎi hǎo', en:'bought' },
+      '选好': { py:'xuǎn hǎo', en:'chosen' }, '假期计划': { py:'jiàqī jìhuà', en:'vacation plan' }, '海边有点儿冷': { py:'hǎibiān yóudiǎnr lěng', en:'seaside is chilly' }, '去草原': { py:'qù cǎoyuán', en:'go to grassland' },
+      '宾馆特别': { py:'bīnguǎn tèbié', en:'special hotel' }, '十点一刻起飞': { py:'shí diǎn yíkè qǐfēi', en:'departs at 10:15' }, '都不一样': { py:'dōu bù yíyàng', en:'all different' }, '杯子': { py:'bēizi', en:'cup' },
+      '国家': { py:'guójiā', en:'country' }, '咖啡': { py:'kāfēi', en:'coffee' }, '手机': { py:'shǒujī', en:'phone' }, '朋友': { py:'péngyou', en:'friend' },
+      '今天': { py:'jīntiān', en:'today' }, '学习': { py:'xuéxí', en:'study' }, '正在': { py:'zhèngzài', en:'be doing' }, '觉得': { py:'juéde', en:'feel / think' },
+      '认识': { py:'rènshi', en:'know' }, '上个月': { py:'shàng ge yuè', en:'last month' }, '这个星期': { py:'zhège xīngqī', en:'this week' }, '没有': { py:'méiyǒu', en:'don’t have' },
+      '看过': { py:'kànguo', en:'have watched' }, '一个': { py:'yī gè', en:'one' }, '一件': { py:'yī jiàn', en:'one (clothes)' }, '不想': { py:'bù xiǎng', en:'don’t want' },
+      '一点': { py:'yìdiǎn', en:'a little' }, '冷': { py:'lěng', en:'cold' }, '贵': { py:'guì', en:'expensive' }, '太忙': { py:'tài máng', en:'too busy' },
+      '忙': { py:'máng', en:'busy' }, '玩': { py:'wán', en:'have fun' }, '住': { py:'zhù', en:'stay' }, '找': { py:'zhǎo', en:'find' },
+      '去': { py:'qù', en:'go' }, '吃': { py:'chī', en:'eat' }, '喝': { py:'hē', en:'drink' }, '看': { py:'kàn', en:'look' },
+      '点': { py:'diǎn', en:'order' }, '飞': { py:'fēi', en:'fly' }, '远': { py:'yuǎn', en:'far' }, '想': { py:'xiǎng', en:'want' },
+      '说': { py:'shuō', en:'say' }, '好': { py:'hǎo', en:'good' }, '大': { py:'dà', en:'big' }, '小': { py:'xiǎo', en:'small' },
+      '多': { py:'duō', en:'many' }, '少': { py:'shǎo', en:'few' }, '快': { py:'kuài', en:'fast' }, '高': { py:'gāo', en:'tall' },
+      '新': { py:'xīn', en:'new' }, '菜': { py:'cài', en:'dish' }, '茶': { py:'chá', en:'tea' }, '书': { py:'shū', en:'book' },
+      '钱': { py:'qián', en:'money' }, '别': { py:'bié', en:'don’t' }, '跟': { py:'gēn', en:'with' }, '也': { py:'yě', en:'also' },
+      '都': { py:'dōu', en:'all' }, '不': { py:'bù', en:'not' }, '没': { py:'méi', en:'not (have)' }, '的': { py:'de', en:'of / ’s' },
+      '了': { py:'le', en:'(aspect)' }, '吗': { py:'ma', en:'(question)' }, '吧': { py:'ba', en:'(suggestion)' }, '啊': { py:'a', en:'(softener)' },
       '呢': { py:'ne', en:'(particle)' }, '就': { py:'jiù', en:'then' }, '很': { py:'hěn', en:'very' }, '在': { py:'zài', en:'at / in' },
       '是': { py:'shì', en:'is / am' }, '有': { py:'yǒu', en:'have' }, '我': { py:'wǒ', en:'I / me' }, '你': { py:'nǐ', en:'you' },
       '他': { py:'tā', en:'he' }, '她': { py:'tā', en:'she' }, '和': { py:'hé', en:'and' }, '那': { py:'nà', en:'that' },
-      '这': { py:'zhè', en:'this' }, '对': { py:'duì', en:'right' }, '一': { py:'yī', en:'one' }
+      '这': { py:'zhè', en:'this' }, '对': { py:'duì', en:'right' }, '一': { py:'yī', en:'one' }, '一下': { py:'yīxià', en:'a bit / once' },
+      '不错': { py:'bùcuò', en:'not bad / pretty good' }, '真不错': { py:'zhēn bùcuò', en:'really good' }, '不冷': { py:'bù lěng', en:'not cold' }, '不客气': { py:'bù kèqi', en:'you’re welcome' },
+      '箱子里': { py:'xiāngzi lǐ', en:'inside the suitcase' }, '拍照片': { py:'pāi zhàopiàn', en:'take photos' }, '晚上': { py:'wǎnshang', en:'evening / night' }, '早点儿': { py:'zǎodiǎnr', en:'a bit earlier' },
+      '最想': { py:'zuì xiǎng', en:'most want to' }, '一起': { py:'yīqǐ', en:'together' }, '好久没': { py:'hǎojiǔ méi', en:'haven’t … for long' }
     };
 
     /* Single-character pinyin fallback so Hanzi never leaks into the pinyin line */
     const CHAR_PY_MAP = {
-      '王':'wáng','李':'lǐ','白':'bái','刘':'liú','杨':'yáng','一':'yī','雪':'xuě','姐':'jiě','家':'jiā','月':'yuè','文':'wén','明':'míng','同':'tóng','乐':'lè','飞':'fēi',
-      '菜':'cài','单':'dān','又':'yòu','饿':'è','渴':'kě','客':'kè','气':'qì','饮':'yǐn','料':'liào','好':'hǎo','久':'jiǔ',
-      '你':'nǐ','我':'wǒ','他':'tā','她':'tā','它':'tā','们':'men','咱':'zán','这':'zhè','那':'nà','哪':'nǎ','儿':'r','什':'shén','么':'me','怎':'zěn','样':'yàng','谁':'shéi',
-      '看':'kàn','想':'xiǎng','吃':'chī','喝':'hē','点':'diǎn','谢':'xiè','都':'dōu','可':'kě','以':'yǐ','吧':'ba','了':'le','的':'de','得':'de','地':'de','过':'guò','着':'zhe','吗':'ma','啊':'a','呢':'ne',
-      '远':'yuǎn','现':'xiàn','在':'zài','还':'hái','真':'zhēn','是':'shì','多':'duō','少':'shǎo','别':'bié','没':'méi','有':'yǒu','问':'wèn','题':'tí','能':'néng','要':'yào','会':'huì','来':'lái','去':'qù','到':'dào','给':'gěi','让':'ràng','跟':'gēn','和':'hé','也':'yě','不':'bù','就':'jiù','很':'hěn','太':'tài','非':'fēi','常':'cháng','再':'zài',
-      '中':'zhōng','国':'guó','茶':'chá','绿':'lǜ','饺':'jiǎo','子':'zi','包':'bāo','面':'miàn','条':'tiáo','饭':'fàn','馆':'guǎn','宾':'bīn','超':'chāo','市':'shì',
-      '新':'xīn','大':'dà','小':'xiǎo','高':'gāo','低':'dī','漂':'piào','亮':'liang','便':'pián','宜':'yi','贵':'guì','干':'gān','净':'jìng','快':'kuài','慢':'màn','冷':'lěng','热':'rè','忙':'máng','累':'lèi',
-      '写':'xiě','汉':'hàn','字':'zì','读':'dú','说':'shuō','听':'tīng','买':'mǎi','卖':'mài','带':'dài','拿':'ná','选':'xuǎn','找':'zhǎo','住':'zhù','玩':'wán','做':'zuò','动':'dòng','打':'dǎ','球':'qiú',
-      '假':'jià','期':'qī','海':'hǎi','边':'biān','草':'cǎo','原':'yuán','主':'zhǔ','意':'yì','骑':'qí','马':'mǎ','羊':'yáng','牛':'niú','肉':'ròu','定':'dìng','兴':'xìng','趣':'qù','衣':'yī','服':'fu','电':'diàn','影':'yǐng',
-      '机':'jī','票':'piào','刻':'kè','起':'qǐ','特':'tè','相':'xiàng','行':'xíng','李':'lǐ','忘':'wàng','房':'fáng','间':'jiān','杯':'bēi','手':'shǒu','朋':'péng','友':'you','今':'jīn','天':'tiān','学':'xué','习':'xí','词':'cí','星':'xīng','搬':'bān','认':'rèn','识':'shi','时':'shí','急':'jí','出':'chū','门':'mén','见':'jiàn','件':'jiàn','个':'gè','张':'zhāng','本':'běn','些':'xiē','女':'nǚ','孩':'hái','东':'dōng','西':'xī','几':'jǐ','两':'liǎng','三':'sān','四':'sì','五':'wǔ','六':'liù','十':'shí','上':'shàng','下':'xià','午':'wǔ','因':'yīn','为':'wèi','所':'suǒ','但':'dàn','而':'ér','且':'qiě','如':'rú','果':'guǒ','对':'duì','错':'cuò','每':'měi','比':'bǐ','最':'zuì','更':'gèng','正':'zhèng','从':'cóng','向':'xiàng','里':'lǐ','外':'wài','前':'qián','后':'hòu','左':'zuǒ','右':'yòu','长':'cháng','短':'duǎn','早':'zǎo','晚':'wǎn','年':'nián','日':'rì','号':'hào','分':'fēn','钟':'zhōng','秒':'miǎo','百':'bǎi','千':'qiān','万':'wàn','斤':'jīn','块':'kuài','元':'yuán','毛':'máo','角':'jiǎo','路':'lù','车':'chē','站':'zhàn','楼':'lóu','床':'chuáng','桌':'zhuō','椅':'yǐ','灯':'dēng','水':'shuǐ','果':'guǒ','鱼':'yú','鸡':'jī','鸭':'yā','猪':'zhū','蛋':'dàn','米':'mǐ','奶':'nǎi','酒':'jiǔ','汁':'zhī','汤':'tāng','甜':'tián','酸':'suān','辣':'là','咸':'xián','苦':'kǔ','香':'xiāng','饱':'bǎo','病':'bìng','疼':'téng','好':'hǎo','坏':'huài','老':'lǎo','少':'shào','黑':'hēi','红':'hóng','蓝':'lán','黄':'huáng','紫':'zǐ','灰':'huī','爱':'ài','喜':'xǐ','欢':'huan','怕':'pà','笑':'xiào','哭':'kū','睡':'shuì','觉':'jiào','走':'zǒu','跑':'pǎo','跳':'tiào','飞':'fēi','游':'yóu','泳':'yǒng','开':'kāi','关':'guān','放':'fàng','送':'sòng','接':'jiē','借':'jiè','还':'huán','换':'huàn','洗':'xǐ','穿':'chuān','戴':'dài','帮':'bāng','助':'zhù','教':'jiāo','告':'gào','诉':'sù','回':'huí','答':'dá','改':'gǎi','完':'wán','成':'chéng','用':'yòng','试':'shì','懂':'dǒng','记':'jì','准':'zhǔn','备':'bèi','划':'huà','计':'jì','差':'chà','近':'jìn','旁':'páng','进':'jìn','站':'zhàn','坐':'zuò','起':'qǐ','倒':'dào','掉':'diào','数':'shǔ','画':'huà','唱':'chàng','歌':'gē','舞':'wǔ','拍':'pāi','照':'zhào','发':'fā','邮':'yóu','信':'xìn','网':'wǎng','课':'kè','班':'bān','校':'xiào','医':'yī','院':'yuàn','银':'yín','店':'diàn','场':'chǎng','园':'yuán','家':'jiā','爸':'bà','妈':'mā','哥':'gē','弟':'dì','妹':'mèi','儿':'ér','夫':'fū','妻':'qī','先':'xiān','生':'shēng','老':'lǎo','师':'shī','同':'tóng','警':'jǐng','察':'chá','司':'sī','员':'yuán','护':'hù','士':'shi','客':'kè','人':'rén'
+      '王':'wáng','李':'lǐ','白':'bái','刘':'liú','杨':'yáng','一':'yī','雪':'xuě','姐':'jiě','家':'jiā','月':'yuè','文':'wén','明':'míng','同':'tóng','乐':'lè','飞':'fēi','菜':'cài',
+      '单':'dān','又':'yòu','饿':'è','渴':'kě','客':'kè','气':'qì','饮':'yǐn','料':'liào','好':'hǎo','久':'jiǔ','你':'nǐ','我':'wǒ','他':'tā','她':'tā','它':'tā','们':'men',
+      '咱':'zán','这':'zhè','那':'nà','哪':'nǎ','儿':'ér','什':'shén','么':'me','怎':'zěn','样':'yàng','谁':'shéi','看':'kàn','想':'xiǎng','吃':'chī','喝':'hē','点':'diǎn','谢':'xiè',
+      '都':'dōu','可':'kě','以':'yǐ','吧':'ba','了':'le','的':'de','得':'de','地':'de','过':'guò','着':'zhe','吗':'ma','啊':'a','呢':'ne','远':'yuǎn','现':'xiàn','在':'zài',
+      '还':'hái','真':'zhēn','是':'shì','多':'duō','少':'shǎo','别':'bié','没':'méi','有':'yǒu','问':'wèn','题':'tí','能':'néng','要':'yào','会':'huì','来':'lái','去':'qù','到':'dào',
+      '给':'gěi','让':'ràng','跟':'gēn','和':'hé','也':'yě','不':'bù','就':'jiù','很':'hěn','太':'tài','非':'fēi','常':'cháng','再':'zài','中':'zhōng','国':'guó','茶':'chá','绿':'lǜ',
+      '饺':'jiǎo','子':'zi','包':'bāo','面':'miàn','条':'tiáo','饭':'fàn','馆':'guǎn','宾':'bīn','超':'chāo','市':'shì','新':'xīn','大':'dà','小':'xiǎo','高':'gāo','低':'dī','漂':'piào',
+      '亮':'liang','便':'pián','宜':'yi','贵':'guì','干':'gān','净':'jìng','快':'kuài','慢':'màn','冷':'lěng','热':'rè','忙':'máng','累':'lèi','写':'xiě','汉':'hàn','字':'zì','读':'dú',
+      '说':'shuō','听':'tīng','买':'mǎi','卖':'mài','带':'dài','拿':'ná','选':'xuǎn','找':'zhǎo','住':'zhù','玩':'wán','做':'zuò','动':'dòng','打':'dǎ','球':'qiú','假':'jià','期':'qī',
+      '海':'hǎi','边':'biān','草':'cǎo','原':'yuán','主':'zhǔ','意':'yì','骑':'qí','马':'mǎ','羊':'yáng','牛':'niú','肉':'ròu','定':'dìng','兴':'xìng','趣':'qù','衣':'yī','服':'fu',
+      '电':'diàn','影':'yǐng','机':'jī','票':'piào','刻':'kè','起':'qǐ','特':'tè','相':'xiàng','行':'xíng','忘':'wàng','房':'fáng','间':'jiān','杯':'bēi','手':'shǒu','朋':'péng','友':'you',
+      '今':'jīn','天':'tiān','学':'xué','习':'xí','词':'cí','星':'xīng','搬':'bān','认':'rèn','识':'shi','时':'shí','急':'jí','出':'chū','门':'mén','见':'jiàn','件':'jiàn','个':'gè',
+      '张':'zhāng','本':'běn','些':'xiē','女':'nǚ','孩':'hái','东':'dōng','西':'xī','几':'jǐ','两':'liǎng','三':'sān','四':'sì','五':'wǔ','六':'liù','十':'shí','上':'shàng','下':'xià',
+      '午':'wǔ','因':'yīn','为':'wèi','所':'suǒ','但':'dàn','而':'ér','且':'qiě','如':'rú','果':'guǒ','对':'duì','错':'cuò','每':'měi','比':'bǐ','最':'zuì','更':'gèng','正':'zhèng',
+      '从':'cóng','向':'xiàng','里':'lǐ','外':'wài','前':'qián','后':'hòu','左':'zuǒ','右':'yòu','长':'cháng','短':'duǎn','早':'zǎo','晚':'wǎn','年':'nián','日':'rì','号':'hào','分':'fēn',
+      '钟':'zhōng','秒':'miǎo','百':'bǎi','千':'qiān','万':'wàn','斤':'jīn','块':'kuài','元':'yuán','毛':'máo','角':'jiǎo','路':'lù','车':'chē','站':'zhàn','楼':'lóu','床':'chuáng','桌':'zhuō',
+      '椅':'yǐ','灯':'dēng','水':'shuǐ','鱼':'yú','鸡':'jī','鸭':'yā','猪':'zhū','蛋':'dàn','米':'mǐ','奶':'nǎi','酒':'jiǔ','汁':'zhī','汤':'tāng','甜':'tián','酸':'suān','辣':'là',
+      '咸':'xián','苦':'kǔ','香':'xiāng','饱':'bǎo','病':'bìng','疼':'téng','坏':'huài','老':'lǎo','黑':'hēi','红':'hóng','蓝':'lán','黄':'huáng','紫':'zǐ','灰':'huī','爱':'ài','喜':'xǐ',
+      '欢':'huan','怕':'pà','笑':'xiào','哭':'kū','睡':'shuì','觉':'jiào','走':'zǒu','跑':'pǎo','跳':'tiào','游':'yóu','泳':'yǒng','开':'kāi','关':'guān','放':'fàng','送':'sòng','接':'jiē',
+      '借':'jiè','换':'huàn','洗':'xǐ','穿':'chuān','戴':'dài','帮':'bāng','助':'zhù','教':'jiāo','告':'gào','诉':'sù','回':'huí','答':'dá','改':'gǎi','完':'wán','成':'chéng','用':'yòng',
+      '试':'shì','懂':'dǒng','记':'jì','准':'zhǔn','备':'bèi','划':'huà','计':'jì','差':'chà','近':'jìn','旁':'páng','进':'jìn','坐':'zuò','倒':'dào','掉':'diào','数':'shǔ','画':'huà',
+      '唱':'chàng','歌':'gē','舞':'wǔ','拍':'pāi','照':'zhào','发':'fā','邮':'yóu','信':'xìn','网':'wǎng','课':'kè','班':'bān','校':'xiào','医':'yī','院':'yuàn','银':'yín','店':'diàn',
+      '场':'chǎng','园':'yuán','爸':'bà','妈':'mā','哥':'gē','弟':'dì','妹':'mèi','夫':'fū','妻':'qī','先':'xiān','生':'shēng','师':'shī','警':'jǐng','察':'chá','司':'sī','员':'yuán',
+      '护':'hù','士':'shi','人':'rén'
     };
 
     /* Natural Chinese-to-English sentence lookup */
@@ -1691,7 +1696,27 @@
       '王一飞选的宾馆怎么样': 'How is the hotel Wang Yifei chose?',
       '很特别跟别的都不一样一出门就能看见牛和羊': 'Very special and different from all the others — right outside the door you can see cattle and sheep.',
       '杨同乐说一定不会忘带什么': 'What did Yang Tongle say he definitely won’t forget to bring?',
-      '新买的相机': 'The newly bought camera.'
+      '新买的相机': 'The newly bought camera.',
+      '这个假期我们打算去草原玩': 'This vacation, we plan to go to the grassland for fun.',
+      '那去草原吧那里一点儿也不冷': 'Then let’s go to the grassland — it isn’t cold at all there.',
+      '去草原骑马这个主意真不错': 'Going to the grassland to ride horses — that’s a really great idea!',
+      '王一飞好久没骑马了': 'Wang Yifei hasn’t ridden a horse in a long time.',
+      '草原上有很多牛和羊': 'There are many cattle and sheep on the grassland.',
+      '晚上的月亮又大又亮': 'The moon at night is big and bright.',
+      '在草原上玩一定很有意思': 'Having fun on the grassland will definitely be interesting.',
+      '这个主意真好': 'This idea is really great!',
+      '我好久没骑马了': 'I haven’t ridden a horse in a long time.',
+      '草原一点儿也不冷真好': 'The grassland isn’t cold at all — how nice!',
+      '你最想在草原上做什么': 'What do you most want to do on the grassland?',
+      '太棒了晚上还能一起看月亮': 'Awesome! At night we can also watch the moon together!',
+      '飞机星期六上午十点一刻起飞': 'The plane takes off at 10:15 AM on Saturday.',
+      '飞机十点起飞我们早点儿走': 'The plane takes off at 10:00 — let’s leave a bit earlier.',
+      '这家宾馆一出门就能看见牛和羊': 'At this hotel, you can see cattle and sheep as soon as you step outside.',
+      '这个房间很特别我很喜欢': 'This room is very special — I really like it.',
+      '别忘了带新买的相机': 'Don’t forget to bring the newly bought camera.',
+      '你的箱子里还要放什么': 'What else do you need to put inside your suitcase?',
+      '那家宾馆真特别': 'That hotel is really special!',
+      '别忘了给牛和羊拍照片': 'Don’t forget to take photos of the cattle and sheep!'
     };
 
     function isWordListJunk(s) {
@@ -1756,33 +1781,83 @@
       const clean = String(rawText || '').replace(/\s*\|\s*/g, '');
       let py = String(dictPy || '');
       const notes = [];
+      const addNote = (word, rule) => {
+        if (!notes.some(n => n.word === word && n.rule === rule)) notes.push({ word, rule });
+      };
       if (/一点儿/.test(clean)) {
-        py = py.replace(/\byī\s*diǎnr\b/gi, 'yìdiǎnr');
-        notes.push({ word: 'yìdiǎnr', rule: '一 → yì before 3rd tone' });
+        py = py.replace(/yī\s*diǎnr/gi, 'yìdiǎnr');
+        addNote('yìdiǎnr', '一 → yì before 3rd tone');
+      }
+      if (/一点(?!儿)/.test(clean)) {
+        py = py.replace(/yī\s*diǎn(?!r)/gi, 'yìdiǎn');
+        addNote('yìdiǎn', '一 → yì before 3rd tone');
+      }
+      if (/有点儿/.test(clean)) {
+        py = py.replace(/yǒu\s*diǎnr/gi, 'yóudiǎnr');
+        addNote('yóudiǎnr', '3rd + 3rd → 2nd + 3rd');
+      }
+      if (/好久/.test(clean)) {
+        py = py.replace(/hǎo\s*jiǔ/gi, 'háojiǔ');
+        addNote('háojiǔ', '3rd + 3rd → 2nd + 3rd');
       }
       if (/一定/.test(clean)) {
-        py = py.replace(/\byī\s*dìng\b/gi, 'yídìng');
-        notes.push({ word: 'yídìng', rule: '一 → yí before 4th tone' });
+        py = py.replace(/yī\s*dìng/gi, 'yídìng');
+        addNote('yídìng', '一 → yí before 4th tone');
       }
-      if (/一样/.test(clean) && !/不一样/.test(clean)) {
-        py = py.replace(/\byī\s*yàng\b/gi, 'yíyàng');
-        notes.push({ word: 'yíyàng', rule: '一 → yí before 4th tone' });
+      if (/一刻/.test(clean)) {
+        py = py.replace(/yī\s*kè/gi, 'yíkè');
+        addNote('yíkè', '一 → yí before 4th tone');
+      }
+      if (/一下/.test(clean)) {
+        py = py.replace(/yī\s*xià/gi, 'yíxià');
+        addNote('yíxià', '一 → yí before 4th tone');
+      }
+      if (/一个/.test(clean)) {
+        py = py.replace(/yī\s*gè/gi, 'yí gè');
+        addNote('yí', '一 → yí before 4th tone');
+      }
+      if (/一件/.test(clean)) {
+        py = py.replace(/yī\s*jiàn/gi, 'yí jiàn');
+        addNote('yí', '一 → yí before 4th tone');
       }
       if (/不一样/.test(clean)) {
-        py = py.replace(/\bbù\s*yī\s*yàng\b/gi, 'bù yíyàng');
-        notes.push({ word: 'yíyàng', rule: '一 → yí; 不 stays bù' });
+        py = py.replace(/bù\s*yī\s*yàng/gi, 'bù yíyàng');
+        addNote('yíyàng', '一 → yí; 不 stays bù');
+      } else if (/一样/.test(clean)) {
+        py = py.replace(/yī\s*yàng/gi, 'yíyàng');
+        addNote('yíyàng', '一 → yí before 4th tone');
       }
       if (/不会/.test(clean)) {
-        py = py.replace(/\bbù\s*huì\b/gi, 'bú huì');
-        notes.push({ word: 'bú', rule: '不 → bú before 4th tone' });
+        py = py.replace(/bù\s*huì/gi, 'bú huì');
+        addNote('bú', '不 → bú before 4th tone');
+      }
+      if (/不错/.test(clean)) {
+        py = py.replace(/bù\s*cuò/gi, 'búcuò');
+        addNote('búcuò', '不 → bú before 4th tone');
+      }
+      if (/不贵/.test(clean)) {
+        py = py.replace(/bù\s*guì/gi, 'bú guì');
+        addNote('bú', '不 → bú before 4th tone');
+      }
+      if (/不是/.test(clean)) {
+        py = py.replace(/bù\s*shì/gi, 'bú shì');
+        addNote('bú', '不 → bú before 4th tone');
+      }
+      if (/不要/.test(clean)) {
+        py = py.replace(/bù\s*yào/gi, 'bú yào');
+        addNote('bú', '不 → bú before 4th tone');
+      }
+      if (/不客气/.test(clean)) {
+        py = py.replace(/bù\s*kèqi/gi, 'bú kèqi');
+        addNote('bú', '不 → bú before 4th tone');
       }
       if (/买好/.test(clean)) {
-        py = py.replace(/\bmǎi\s*hǎo\b/gi, 'mái hǎo');
-        notes.push({ word: 'mái', rule: '3rd + 3rd → 2nd + 3rd' });
+        py = py.replace(/mǎi\s*hǎo/gi, 'mái hǎo');
+        addNote('mái', '3rd + 3rd → 2nd + 3rd');
       }
       if (/选好/.test(clean)) {
-        py = py.replace(/\bxuǎn\s*hǎo\b/gi, 'xuán hǎo');
-        notes.push({ word: 'xuán', rule: '3rd + 3rd → 2nd + 3rd' });
+        py = py.replace(/xuǎn\s*hǎo/gi, 'xuán hǎo');
+        addNote('xuán', '3rd + 3rd → 2nd + 3rd');
       }
       return { py, notes };
     }
@@ -2331,7 +2406,8 @@
       lang: 'en',
       viewMode: 'teacher',
       isStudentExport: false,
-      zoom: 1.15,
+      zoom: 1.25,
+      bigScreen: false,
       apiKey: '',
       ttsRate: 0.7,
       // Dialogue
@@ -2451,7 +2527,7 @@
           zoom: state.zoom, lang: state.lang, ttsRate: state.ttsRate,
           apiKey: state.apiKey, grShowPy: state.grShowPy, grShowL1: state.grShowL1,
           grView: state.grView, hzShowPy: state.hzShowPy, hzShowL1: state.hzShowL1,
-          showWordGloss: state.showWordGloss, spShowEn: state.spShowEn
+          showWordGloss: state.showWordGloss, spShowEn: state.spShowEn, bigScreen: state.bigScreen
         }));
       } catch (e) {}
     }
@@ -2464,11 +2540,20 @@
     }
     function saveApiKey(v) { state.apiKey = String(v || '').trim(); savePrefs(); }
     function applyZoom() {
-      const z = Math.max(0.85, Math.min(1.5, Math.round(state.zoom * 20) / 20));
+      const z = Math.max(0.85, Math.min(1.80, Math.round(state.zoom * 20) / 20));
       state.zoom = z;
       document.documentElement.style.setProperty('--zoom', String(z));
       const el = document.getElementById('zoom-val');
       if (el) el.textContent = `${Math.round(z * 100)}%`;
+      document.getElementById('btn-bigscreen-toggle')?.classList.toggle('btn-soft', state.bigScreen);
+      document.body.classList.toggle('big-screen-mode', state.bigScreen);
+    }
+    function toggleBigScreen() {
+      state.bigScreen = !state.bigScreen;
+      state.zoom = state.bigScreen ? 1.45 : 1.25;
+      applyZoom();
+      savePrefs();
+      toast(state.bigScreen ? 'Big Screen Mode ON (145%)' : 'Standard Screen-Share Size (125%)');
     }
     function adjustZoom(delta) {
       state.zoom += delta;
@@ -2534,15 +2619,23 @@
       toast(`Speed set to ${state.ttsRate}×`);
     }
     function speak(text, onEnd) {
-      if (!text || !('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
-      window.speechSynthesis.cancel();
-      const clean = String(text).replace(/\s*\|\s*/g, state.showChunks ? '，' : '').replace(/________/g, '什么').trim();
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = selectedVoice?.lang || 'zh-CN';
-      if (selectedVoice) u.voice = selectedVoice;
-      u.rate = state.ttsRate;
-      if (onEnd) u.onend = onEnd;
-      window.speechSynthesis.speak(u);
+      const clean = String(text || '').replace(/\s*\|\s*/g, state.showChunks ? '，' : '').replace(/________/g, '什么').trim();
+      if (!clean || !('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+      let finished = false;
+      const done = () => { if (!finished) { finished = true; if (onEnd) onEnd(); } };
+      try {
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = selectedVoice?.lang || 'zh-CN';
+        if (selectedVoice) u.voice = selectedVoice;
+        u.rate = state.ttsRate;
+        u.onend = done;
+        u.onerror = done;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        done();
+      }
     }
 
     function syncCourseSelect() {
@@ -2961,11 +3054,11 @@
         const glossRowHtml = (showTr && state.showWordGloss) ? renderWordGlossStrip(d.chunks, vocab, c.extraLex || {}, true) : '';
         const sandhiBadges = (d.sandhiNotes || []).map(n => `<span class="badge badge-v">${esc(n.rule)}</span>`).join(' ');
         const sandhiHtml = (state.useSandhi && sandhiBadges && showPy) ? `<div class="small muted mt-2">${sandhiBadges}</div>` : '';
-        const pySlideHtml = (showPy && pyRaw) ? `<div class="py-text" style="font-size:clamp(1.08rem,1.8vw,1.42rem);font-weight:700">${colorPy(pyRaw, d.sandhiNotes || [])}</div>` : '';
-        const trSlideHtml = (showTr && trText) ? `<div class="muted" style="font-size:clamp(0.95rem,1.3vw,1.1rem);max-width:860px;line-height:1.45">${esc(trText)}</div>` : '';
+        const pySlideHtml = (showPy && pyRaw) ? `<div class="py-text" style="font-size:clamp(1.22rem,2.1vw,1.65rem);font-weight:700">${colorPy(pyRaw, d.sandhiNotes || [])}</div>` : '';
+        const trSlideHtml = (showTr && trText) ? `<div class="muted" style="font-size:clamp(1.05rem,1.5vw,1.28rem);max-width:1060px;line-height:1.42">${esc(trText)}</div>` : '';
         const slideBodyHtml = isBlind
-          ? `<button class="btn btn-soft" style="padding:14px 26px;font-size:1.05rem" onclick="state.revealedItems['${rk}']=true;renderDialogue()">Audio Only · Click to reveal text</button>`
-          : `${pySlideHtml}<div class="zh-text" style="font-size:clamp(1.85rem,3.6vw,2.85rem);font-weight:800;line-height:1.45">${highlightVocab(d.chunks)}</div>${trSlideHtml}${glossRowHtml}${sandhiHtml}`;
+          ? `<button class="btn btn-soft" style="padding:14px 26px;font-size:1.1rem" onclick="state.revealedItems['${rk}']=true;renderDialogue()">Audio Only · Click to reveal text</button>`
+          : `${pySlideHtml}<div class="zh-text" style="font-size:clamp(2.1rem,4.0vw,3.15rem);font-weight:800;line-height:1.38">${highlightVocab(d.chunks)}</div>${trSlideHtml}${glossRowHtml}${sandhiHtml}`;
         const listenJump = (c.listeningQuestions || []).length
           ? `<button class="btn btn-sm" onclick="document.getElementById('slide-mcq-section')?.scrollIntoView({behavior:'smooth'})">Listening (${c.listeningQuestions.length})</button>`
           : '';
@@ -3561,7 +3654,7 @@
                   <button class="${cls}" style="${linkedRid && !state.pairSubmitted ? `border-color:${linkColor}` : ''}" ${matched || state.pairSubmitted ? 'disabled' : ''} onclick="clickMatchLeft('${esc(it.id)}')">
                     <div class="flex items-center gap-3">
                       <span class="tile-num">${i + 1}</span>
-                      <strong style="font-size:1.3rem">${esc(it.left)}</strong>
+                      <strong style="font-size:1.52rem">${esc(it.left)}</strong>
                     </div>
                     ${linkedRid ? `<span class="match-link-badge" style="background:${state.pairSubmitted ? (quizOk ? 'var(--ok)' : 'var(--bad)') : linkColor}">${i + 1} ↔ ${letters[rightIdx] || '?'}</span>` : (matched ? '<span class="badge badge-ok">Matched</span>' : '')}
                   </button>
@@ -3698,6 +3791,7 @@
         const blankText = checked ? q.answer : (picked || '____');
         const blankStyle = checked ? (isOk ? 'color:var(--ok)' : 'color:var(--vermilion)') : 'color:var(--vermilion)';
         const fbFullEn = state.hzShowL1 ? autoSentenceEn(fullSent) : '';
+        const promptEnUnder = (state.hzShowL1 && state.viewMode === 'teacher' && !state.isStudentExport && !checked && fbFullEn) ? `<div class="en-note" style="margin-top:6px;font-size:1.0rem">${esc(fbFullEn.replace(new RegExp(esc(q.answer), 'g'), '____'))}</div>` : '';
         const fbHtml = checked ? `
           <div class="card-warm mt-3" style="text-align:left;background:${isOk ? 'var(--ok-bg)' : 'var(--bad-bg)'};border-color:${isOk ? 'var(--ok-border)' : 'var(--bad-border)'}">
             <strong style="color:${isOk ? 'var(--ok)' : 'var(--bad)'}">${isOk ? 'Correct!' : `Answer: ${esc(q.answer)}`}</strong>
@@ -3718,9 +3812,10 @@
               <span class="badge badge-ink">Question ${i + 1} / ${list.length}</span>
               ${checked ? `<button class="btn btn-sm" onclick="speak('${esc(fullSent)}')">Read Full</button>` : ''}
             </div>
-            <div class="zh-text" style="font-size:${isSingle ? '1.85rem' : '1.25rem'};margin:14px 0">
+            <div class="zh-text" style="font-size:${isSingle ? '2.1rem' : '1.4rem'};margin:12px 0">
               ${esc(q.before)}<span style="border-bottom:3px solid var(--vermilion);padding:0 12px;margin:0 4px;${blankStyle}">${esc(blankText)}</span>${esc(q.after)}
             </div>
+            ${promptEnUnder}
             <div class="flex flex-wrap ${isSingle ? 'justify-center' : ''} gap-2 mt-3">${optButtonsHtml}</div>
             ${fbHtml}
             ${singleActions}
@@ -3854,7 +3949,8 @@
             </div>
           </div>
 
-          <div class="reorder-tray mt-3">${placedHtml}${order.length === item.chunks.length ? `<span style="font-size:1.4rem;font-weight:800">${esc(item.punct)}</span>` : ''}</div>
+          <div class="reorder-tray mt-3">${placedHtml}${order.length === item.chunks.length ? `<span style="font-size:1.5rem;font-weight:800">${esc(item.punct)}</span>` : ''}</div>
+          ${state.hzShowL1 && autoSentenceEn(item.chunks.map(x => x.w).join('') + item.punct) ? `<div class="en-note mt-2" style="font-size:1.0rem"><strong>Target:</strong> ${esc(autoSentenceEn(item.chunks.map(x => x.w).join('') + item.punct))}</div>` : ''}
           <div class="flex flex-wrap gap-2 mt-3">${poolHtml}</div>
 
           <div class="flex flex-wrap justify-between items-center gap-2 mt-4">
@@ -4033,7 +4129,7 @@
             return `
               <div class="card-warm" style="background:#FFFFFF">
                 <div class="flex flex-wrap justify-between items-center gap-2">
-                  <strong style="font-size:${state.grView === 'slide' ? '1.5rem' : '1.18rem'};color:var(--ink)">(${realIdx + 1}) ${esc(ex.zh)}</strong>
+                  <strong style="font-size:${state.grView === 'slide' ? '1.78rem' : '1.36rem'};color:var(--ink)">(${realIdx + 1}) ${esc(ex.zh)}</strong>
                   <div class="flex gap-2">
                     ${exTrText ? `<button class="btn btn-sm" onclick="state.revealedItems['${openKey}']=${showExTr ? 'false' : 'true'};renderGrammar()">${showExTr ? 'Hide Trans.' : 'Trans.'}</button>` : ''}
                     <button class="btn btn-sm" onclick="speak('${esc(ex.zh)}')">Play</button>
@@ -4287,12 +4383,12 @@
           </div>
           ${state.spLv === 1 ? `
             <div class="card-warm small">
-              <div style="font-size:0.98rem;line-height:1.55;color:var(--ink)">${esc(sp.lv1)}</div>
+              <div style="font-size:1.15rem;line-height:1.58;color:var(--ink);font-weight:600">${esc(sp.lv1)}</div>
               ${state.spShowEn && lv1En ? `<div class="en-note en-note-divider">${esc(lv1En)}</div>` : ''}
               <div class="flex flex-wrap gap-2 mt-3">
                 ${(sp.chips || []).map(ch => {
                   const ce = state.spShowEn ? getEnHint(ch, c.vocab, c.extraLex || {}) : '';
-                  return `<button class="btn btn-sm btn-soft sp-chip" onclick="state.spInput+='${esc(ch)} ';renderSpeaking()"><span class="sp-chip-zh">+ ${esc(ch)}</span>${ce ? `<span class="sp-chip-en">${esc(ce)}</span>` : ''}</button>`;
+                  return `<button class="btn btn-sm btn-soft sp-chip" data-chip="${esc(ch)}" onclick="state.spInput+=this.dataset.chip+' ';renderSpeaking()"><span class="sp-chip-zh">+ ${esc(ch)}</span>${ce ? `<span class="sp-chip-en">${esc(ce)}</span>` : ''}</button>`;
                 }).join('')}
               </div>
             </div>
@@ -4300,7 +4396,7 @@
             <div class="card-warm flex flex-wrap gap-2">
               ${(sp.lv2 || []).map(k => {
                 const ke = state.spShowEn ? getEnHint(k, c.vocab, c.extraLex || {}) : '';
-                return `<button class="btn btn-sm sp-chip" onclick="speak('${esc(k)}');state.spInput+='${esc(k)} ';renderSpeaking()"><span class="sp-chip-zh">${esc(k)}</span>${ke ? `<span class="sp-chip-en">${esc(ke)}</span>` : ''}</button>`;
+                return `<button class="btn btn-sm sp-chip" data-chip="${esc(k)}" onclick="speak(this.dataset.chip);state.spInput+=this.dataset.chip+' ';renderSpeaking()"><span class="sp-chip-zh">${esc(k)}</span>${ke ? `<span class="sp-chip-en">${esc(ke)}</span>` : ''}</button>`;
               }).join('')}
             </div>
           ` : `<div class="card-warm small muted">Hints hidden — describe the picture freely in Chinese!</div>`}
@@ -4348,7 +4444,7 @@
                     <strong>${m.role === 'user' ? 'You' : 'Partner'}</strong>
                     <button class="btn btn-sm" style="padding:1px 6px" data-say="${esc(m.text)}" onclick="speak(this.dataset.say)">Play</button>
                   </div>
-                  <div class="mt-2" style="line-height:1.45">${esc(m.text)}</div>
+                  <div class="mt-2" style="font-size:1.12rem;line-height:1.45;font-weight:600">${esc(m.text)}</div>
                   ${mEn ? `<div class="en-note">${esc(mEn)}</div>` : ''}
                 </div>
               `;
@@ -4602,7 +4698,6 @@ The coordinate complex sentence “又……又……” is used before adjectiv
       let sec = '';
       let subSec = '';
       let inAns = false;
-      const numMap = {};
       const parseNumLine = ln => ln.match(/^\s*[（(]\s*(\d+)\s*[）)]\s*(.+)$/);
 
       for (let i = 0; i < lines.length; i++) {
@@ -4679,13 +4774,18 @@ The coordinate complex sentence “又……又……” is used before adjectiv
               const nm = parseNumLine(ln);
               if (nm) {
                 result.listeningQuestions.push({ q: nm[2].replace(/[（(][\s　]*[）)]\s*$/, '').trim(), options: [], answer: '' });
-              } else if (/^[A-D]\s+/.test(ln) && result.listeningQuestions.length) {
+              } else if (/^[A-D][.、\s]+/.test(ln) && result.listeningQuestions.length) {
                 const curQ = result.listeningQuestions[result.listeningQuestions.length - 1];
                 const chunks = ln.split(/[\s　]{2,}/).map(s => s.trim()).filter(Boolean);
-                chunks.forEach(ck => {
-                  const om = ck.match(/^([A-D])[.、\s]+(.+)$/);
+                if (chunks.length > 1) {
+                  chunks.forEach(ck => {
+                    const om = ck.match(/^([A-D])[.、\s]+(.+)$/);
+                    if (om) curQ.options.push({ key: om[1], text: om[2].trim() });
+                  });
+                } else {
+                  const om = ln.match(/^([A-D])[.、\s]+(.+)$/);
                   if (om) curQ.options.push({ key: om[1], text: om[2].trim() });
-                });
+                }
               }
             } else {
               const nm = parseNumLine(ln);
@@ -4721,9 +4821,16 @@ The coordinate complex sentence “又……又……” is used before adjectiv
       if (result.title === 'Imported HSK Lesson' && result.vocab.length) {
         result.title = `${result.tag} · ${result.vocab.slice(0, 2).map(v => v.word).join(' / ')}`;
       }
-      // Track extraLex if any hints found
+      // Populate extraLex from inline drill hints like 干净（gānjìng, clean）
       result.grammar.drills.forEach(dr => {
-        if (dr.hintPy && dr.hintEn) numMap[dr.hintPy] = dr.hintEn;
+        if (dr.hintPy && dr.hintEn) {
+          const pre = dr.prompt.match(/([\u4e00-\u9fff]{1,6})[（(][a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s,'’\-]+,\s*[^）)]+[）)]/);
+          if (pre && pre[1]) {
+            const sylCount = Math.max(1, splitPinyinSyllables(dr.hintPy).length);
+            const wordKey = pre[1].slice(-Math.min(sylCount, pre[1].length));
+            if (wordKey) result.extraLex[wordKey] = { py: dr.hintPy, en: dr.hintEn };
+          }
+        }
       });
       return result;
     }
@@ -4891,14 +4998,16 @@ The coordinate complex sentence “又……又……” is used before adjectiv
 
       const drills = (gp.drills || []).map(dr => {
         const promptEn = autoSentenceEn(dr.prompt);
+        const cleanPromptZh = String(dr.prompt || '').replace(/[（(][a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s,'’\-]+,\s*[^）)]+[）)]/g, '');
+        const fullPromptPy = buildDialoguePinyin(cleanPromptZh, vocab, extraLex).pinyinSandhi || dr.hintPy || '';
         return {
           p: dr.prompt,
-          py: dr.hintPy || '',
+          py: fullPromptPy,
           l1: dr.hintEn
             ? { en: promptEn ? `${promptEn} (Hint: ${dr.hintEn})` : `Hint: ${dr.hintEn}` }
             : { en: promptEn || gp.drillsTitle || 'Rewrite / complete using the grammar pattern.' },
           s: dr.answer || '',
-          sPy: dr.answer ? buildDialoguePinyin(dr.answer, vocab, extraLex).pinyinDict : '',
+          sPy: dr.answer ? buildDialoguePinyin(dr.answer, vocab, extraLex).pinyinSandhi : '',
           sL1: { en: dr.answer ? autoSentenceEn(dr.answer) : '' }
         };
       });
@@ -5071,6 +5180,7 @@ The coordinate complex sentence “又……又……” is used before adjectiv
       else if (e.key.toLowerCase() === 'p') setPointerTool(state.pointerTool === 'red' ? 'off' : 'red');
       else if (e.key.toLowerCase() === 'c') clearStrokes();
       else if (e.key.toLowerCase() === 'f') togglePresentMode();
+      else if (e.key.toLowerCase() === 'b') toggleBigScreen();
       else if (e.key === '+' || e.key === '=') adjustZoom(0.05);
       else if (e.key === '-') adjustZoom(-0.05);
       else if (e.key === '?') toggleModal('help-modal', true);
@@ -5118,6 +5228,7 @@ The coordinate complex sentence “又……又……” is used before adjectiv
           if (typeof p.hzShowL1 === 'boolean') state.hzShowL1 = p.hzShowL1;
           if (typeof p.showWordGloss === 'boolean') state.showWordGloss = p.showWordGloss;
           if (typeof p.spShowEn === 'boolean') state.spShowEn = p.spShowEn;
+          if (typeof p.bigScreen === 'boolean') state.bigScreen = p.bigScreen;
         }
         // Check exported student HTML mode
         if (window.__STUDENT_EXPORT_COURSE__) {
