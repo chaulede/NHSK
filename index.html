@@ -1435,6 +1435,12 @@
     const STORE_COURSES = 'hsk_studio_courses_v4';
     const STORE_PREF = 'hsk_studio_prefs_v5';
     const STORE_ACTIVE = 'hsk_studio_active_v4';
+    function safeStorageGet(key) {
+      try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) {}
+    }
 
     const L1_LABELS = {
       en: 'English', es: 'Español', fr: 'Français',
@@ -1863,6 +1869,9 @@
     }
 
     function buildDialoguePinyin(raw, vocabList, extraLex) {
+      if (!/[\u4e00-\u9fff]/.test(String(raw || ''))) {
+        return { pinyinDict: '', pinyinSandhi: '', sandhiNotes: [] };
+      }
       const segs = String(raw || '').split(/\s*\|\s*/);
       const dictSegs = segs.map(seg => {
         const toks = tokenizeChinese(seg, vocabList, extraLex);
@@ -2523,7 +2532,7 @@
     }
     function savePrefs() {
       try {
-        localStorage.setItem(STORE_PREF, JSON.stringify({
+        safeStorageSet(STORE_PREF, JSON.stringify({
           zoom: state.zoom, lang: state.lang, ttsRate: state.ttsRate,
           apiKey: state.apiKey, grShowPy: state.grShowPy, grShowL1: state.grShowL1,
           grView: state.grView, hzShowPy: state.hzShowPy, hzShowL1: state.hzShowL1,
@@ -2534,8 +2543,8 @@
     function saveCourses() {
       try {
         const custom = courses.filter(c => String(c.id || '').startsWith('custom-'));
-        localStorage.setItem(STORE_COURSES, JSON.stringify(custom));
-        localStorage.setItem(STORE_ACTIVE, state.activeCourseId);
+        safeStorageSet(STORE_COURSES, JSON.stringify(custom));
+        safeStorageSet(STORE_ACTIVE, state.activeCourseId);
       } catch (e) {}
     }
     function saveApiKey(v) { state.apiKey = String(v || '').trim(); savePrefs(); }
@@ -2599,7 +2608,8 @@
 
     /* Strictly Cantonese-filtered Mandarin TTS */
     function initMandarinVoice() {
-      if (!('speechSynthesis' in window)) return;
+      try {
+        if (!window.speechSynthesis) return;
       const pick = () => {
         const voices = window.speechSynthesis.getVoices() || [];
         const isBad = v => /yue|hk|cantonese|hong\s*kong|粤|廣東/i.test(`${v.lang} ${v.name}`);
@@ -2611,6 +2621,7 @@
       };
       pick();
       window.speechSynthesis.onvoiceschanged = pick;
+      } catch (e) {}
     }
     function setTtsRate(rate) {
       state.ttsRate = Number(rate) || 0.7;
@@ -3047,15 +3058,16 @@
         const isBlind = state.scaffolding === 'blind' && !rev;
         const showPy = (state.scaffolding === 'full' || state.scaffolding === 'notr' || rev) && !isBlind;
         const showTr = (state.scaffolding === 'full' || rev) && !isBlind;
-        const pyRaw = (state.useSandhi ? d.pinyinSandhi : d.pinyinDict) || d.pinyinDict || '';
+        const lineHasZh = /[\u4e00-\u9fff]/.test(String(d.chunks || ''));
+        const pyRaw = lineHasZh ? ((state.useSandhi ? d.pinyinSandhi : d.pinyinDict) || d.pinyinDict || '') : '';
         const trRaw = tr(d.tr);
-        const trText = (trRaw && !isWordListJunk(trRaw)) ? trRaw : autoSentenceEn(d.chunks);
+        const trText = lineHasZh ? ((trRaw && !isWordListJunk(trRaw)) ? trRaw : autoSentenceEn(d.chunks)) : '';
         const spEn = formatSpeakerEn(d.speaker, c);
-        const glossRowHtml = (showTr && state.showWordGloss) ? renderWordGlossStrip(d.chunks, vocab, c.extraLex || {}, true) : '';
+        const glossRowHtml = (lineHasZh && showTr && state.showWordGloss) ? renderWordGlossStrip(d.chunks, vocab, c.extraLex || {}, true) : '';
         const sandhiBadges = (d.sandhiNotes || []).map(n => `<span class="badge badge-v">${esc(n.rule)}</span>`).join(' ');
-        const sandhiHtml = (state.useSandhi && sandhiBadges && showPy) ? `<div class="small muted mt-2">${sandhiBadges}</div>` : '';
-        const pySlideHtml = (showPy && pyRaw) ? `<div class="py-text" style="font-size:clamp(1.22rem,2.1vw,1.65rem);font-weight:700">${colorPy(pyRaw, d.sandhiNotes || [])}</div>` : '';
-        const trSlideHtml = (showTr && trText) ? `<div class="muted" style="font-size:clamp(1.05rem,1.5vw,1.28rem);max-width:1060px;line-height:1.42">${esc(trText)}</div>` : '';
+        const sandhiHtml = (lineHasZh && state.useSandhi && sandhiBadges && showPy) ? `<div class="small muted mt-2">${sandhiBadges}</div>` : '';
+        const pySlideHtml = (lineHasZh && showPy && pyRaw) ? `<div class="py-text" style="font-size:clamp(1.22rem,2.1vw,1.65rem);font-weight:700">${colorPy(pyRaw, d.sandhiNotes || [])}</div>` : '';
+        const trSlideHtml = (lineHasZh && showTr && trText) ? `<div class="muted" style="font-size:clamp(1.05rem,1.5vw,1.28rem);max-width:1060px;line-height:1.42">${esc(trText)}</div>` : '';
         const slideBodyHtml = isBlind
           ? `<button class="btn btn-soft" style="padding:14px 26px;font-size:1.1rem" onclick="state.revealedItems['${rk}']=true;renderDialogue()">Audio Only · Click to reveal text</button>`
           : `${pySlideHtml}<div class="zh-text" style="font-size:clamp(2.1rem,4.0vw,3.15rem);font-weight:800;line-height:1.38">${highlightVocab(d.chunks)}</div>${trSlideHtml}${glossRowHtml}${sandhiHtml}`;
@@ -3115,13 +3127,14 @@
                     const isBlind = state.scaffolding === 'blind' && !rev;
                     const showPy = (state.scaffolding === 'full' || state.scaffolding === 'notr' || rev) && !isBlind;
                     const showTr = (state.scaffolding === 'full' || rev) && !isBlind;
-                    const pyRaw = (state.useSandhi ? d.pinyinSandhi : d.pinyinDict) || d.pinyinDict || '';
+                    const lineHasZh = /[\u4e00-\u9fff]/.test(String(d.chunks || ''));
+                    const pyRaw = lineHasZh ? ((state.useSandhi ? d.pinyinSandhi : d.pinyinDict) || d.pinyinDict || '') : '';
                     const trRaw = tr(d.tr);
-                    const trText = (trRaw && !isWordListJunk(trRaw)) ? trRaw : autoSentenceEn(d.chunks);
+                    const trText = lineHasZh ? ((trRaw && !isWordListJunk(trRaw)) ? trRaw : autoSentenceEn(d.chunks)) : '';
                     const spEn = formatSpeakerEn(d.speaker, c);
-                    const rowPyHtml = (showPy && pyRaw) ? `<div class="py-text">${colorPy(pyRaw, d.sandhiNotes || [])}</div>` : '';
-                    const rowTrHtml = (showTr && trText) ? `<div class="small muted mt-1" style="line-height:1.4">${esc(trText)}</div>` : '';
-                    const rowGlossHtml = (showTr && state.showWordGloss) ? renderWordGlossStrip(d.chunks, vocab, c.extraLex || {}, false) : '';
+                    const rowPyHtml = (lineHasZh && showPy && pyRaw) ? `<div class="py-text">${colorPy(pyRaw, d.sandhiNotes || [])}</div>` : '';
+                    const rowTrHtml = (lineHasZh && showTr && trText) ? `<div class="small muted mt-1" style="line-height:1.4">${esc(trText)}</div>` : '';
+                    const rowGlossHtml = (lineHasZh && showTr && state.showWordGloss) ? renderWordGlossStrip(d.chunks, vocab, c.extraLex || {}, false) : '';
                     const rowBodyHtml = isBlind
                       ? `<button class="btn btn-sm btn-soft mt-2" onclick="event.stopPropagation();state.revealedItems['${rk}']=true;renderDialogue()">Click to reveal text</button>`
                       : `${rowPyHtml}<div class="zh-text">${highlightVocab(d.chunks)}</div>${rowTrHtml}${rowGlossHtml}`;
@@ -4698,6 +4711,7 @@ The coordinate complex sentence “又……又……” is used before adjectiv
       let sec = '';
       let subSec = '';
       let inAns = false;
+      const rawDlgEntries = [];
       const parseNumLine = ln => ln.match(/^\s*[（(]\s*(\d+)\s*[）)]\s*(.+)$/);
 
       for (let i = 0; i < lines.length; i++) {
@@ -4734,11 +4748,18 @@ The coordinate complex sentence “又……又……” is used before adjectiv
             }
             continue;
           }
-          const dlgM = ln.match(/^>?\s*\*\*([^：:*]+)[：:]\*\*\s*(.+)$/) || ln.match(/^>?\s*([\u4e00-\u9fff]{2,4})[：:]\s*(.+)$/);
+          // Skip English translation / speaker metadata lines so they never become standalone turns
+          if (/^(characters|cast|setting|scene|context|english translation|translation)\s*[:：]/i.test(cleanBold)) continue;
+          const dlgM =
+            ln.match(/^>?\s*\*\*([^：:*]+)[：:]\*\*\s*(.+)$/) ||
+            ln.match(/^>?\s*\*\*([^：:*]+)\*\*\s*[：:]\s*(.+)$/) ||
+            ln.match(/^>?\s*([\u4e00-\u9fff]{2,4})[：:]\s*(.+)$/) ||
+            ln.match(/^>?\s*([A-Za-z][A-Za-z\s.'’-]{1,24}):\s*(.+)$/);
           if (dlgM) {
             const speaker = dlgM[1].trim();
             const text = dlgM[2].trim();
-            result.dialogue.push({ speaker, avatar: speaker.slice(-1), chunks: autoChunkLine(text) });
+            const hasZhText = /[\u4e00-\u9fff]/.test(text);
+            rawDlgEntries.push({ isZh: hasZhText, speaker, text });
           }
         } else if (sec === 'grammar') {
           const cleanBold = ln.replace(/^\*\*|\*\*$/g, '').trim();
@@ -4756,7 +4777,10 @@ The coordinate complex sentence “又……又……” is used before adjectiv
           }
           const numM = parseNumLine(ln);
           if (numM) {
-            result.grammar.examples.push(numM[2].trim());
+            const exText = numM[2].trim();
+            if (/[\u4e00-\u9fff]/.test(exText)) {
+              result.grammar.examples.push(exText);
+            }
           }
         } else if (sec === 'ex') {
           if (/^###/.test(ln)) {
@@ -4813,6 +4837,38 @@ The coordinate complex sentence “又……又……” is used before adjectiv
             } else if (result.grammar.drills[idx]) {
               result.grammar.drills[idx].answer = nm[2].replace(/\*\*/g, '').trim();
             }
+          }
+        }
+      }
+
+      // Pair raw dialogue entries cleanly (supports BOTH interleaved ZH/EN and parallel ZH-block + EN-block)
+      if (rawDlgEntries.length) {
+        const zhEntries = rawDlgEntries.filter(e => e.isZh);
+        const enEntries = rawDlgEntries.filter(e => !e.isZh);
+        let hasConsecutiveEn = false;
+        for (let i = 1; i < rawDlgEntries.length; i++) {
+          if (!rawDlgEntries[i].isZh && !rawDlgEntries[i - 1].isZh) { hasConsecutiveEn = true; break; }
+        }
+        result.dialogue = zhEntries.map(z => ({
+          speaker: z.speaker,
+          avatar: z.speaker.slice(-1),
+          chunks: autoChunkLine(z.text),
+          en: ''
+        }));
+        if (enEntries.length) {
+          if (hasConsecutiveEn || enEntries.length >= zhEntries.length) {
+            // Parallel block (e.g. 6 ZH turns followed by 6 EN turns) -> pair sequentially by index
+            const n = Math.min(result.dialogue.length, enEntries.length);
+            for (let i = 0; i < n; i++) result.dialogue[i].en = enEntries[i].text;
+          } else {
+            // Interleaved (ZH, EN, ZH, EN) -> attach each EN to the immediately preceding ZH turn
+            let zhIdx = -1;
+            rawDlgEntries.forEach(e => {
+              if (e.isZh) zhIdx++;
+              else if (zhIdx >= 0 && result.dialogue[zhIdx] && !result.dialogue[zhIdx].en) {
+                result.dialogue[zhIdx].en = e.text;
+              }
+            });
           }
         }
       }
@@ -4959,26 +5015,30 @@ The coordinate complex sentence “又……又……” is used before adjectiv
         tr: { en: v.tr?.en || '' }, note: `${v.word} (${v.pinyin})`
       }));
       const extraLex = d.extraLex || {};
-      const dialogue = (d.dialogue || []).map(r => {
-        const chunks = autoChunkLine(r.chunks);
-        const py = buildDialoguePinyin(chunks, vocab, extraLex);
-        return {
-          speaker: r.speaker,
-          avatar: r.avatar || r.speaker.slice(-1),
-          chunks,
-          pinyinDict: py.pinyinDict,
-          pinyinSandhi: py.pinyinSandhi,
-          sandhiNotes: py.sandhiNotes,
-          tr: { en: autoSentenceEn(chunks) }
-        };
-      });
+      const dialogue = (d.dialogue || [])
+        .filter(r => /[\u4e00-\u9fff]/.test(String(r.chunks || '')))
+        .map(r => {
+          const chunks = autoChunkLine(r.chunks);
+          const py = buildDialoguePinyin(chunks, vocab, extraLex);
+          return {
+            speaker: r.speaker,
+            avatar: r.avatar || r.speaker.slice(-1),
+            chunks,
+            pinyinDict: py.pinyinDict,
+            pinyinSandhi: py.pinyinSandhi,
+            sandhiNotes: py.sandhiNotes,
+            tr: { en: r.en || r.tr?.en || autoSentenceEn(chunks) }
+          };
+        });
 
       const gp = d.grammar || { title:'Grammar Point', examples:[], drills:[], formula:['Subj.','Pattern','Predicate'] };
-      const examples = (gp.examples || []).map(zh => ({
-        zh,
-        gloss: tokenizeChinese(zh, vocab, extraLex),
-        tr: { en: autoSentenceEn(zh) }
-      }));
+      const examples = (gp.examples || [])
+        .filter(zh => /[\u4e00-\u9fff]/.test(String(zh || '')))
+        .map(zh => ({
+          zh,
+          gloss: tokenizeChinese(zh, vocab, extraLex),
+          tr: { en: autoSentenceEn(zh) }
+        }));
 
       const blocks = examples.slice(0, 3).map(ex => {
         const toks = ex.gloss.filter(t => !t.isPunct && /[\u4e00-\u9fff]/.test(t.zh)).slice(0, 5);
@@ -5099,6 +5159,23 @@ The coordinate complex sentence “又……又……” is used before adjectiv
       let changed = false;
       const vocab = course.vocab || [];
       const extraLex = course.extraLex || {};
+      // Automatically merge any English-only dialogue turns (like Waiter · 7 / 12) back into their Chinese turns
+      const rawDlg = course.dialogue || [];
+      const zhTurns = rawDlg.filter(d => /[\u4e00-\u9fff]/.test(String(d.chunks || '')));
+      const enTurns = rawDlg.filter(d => !/[\u4e00-\u9fff]/.test(String(d.chunks || '')) && String(d.chunks || '').trim());
+      if (zhTurns.length && enTurns.length) {
+        const unTrans = zhTurns.filter(d => !d.tr || !d.tr.en || isWordListJunk(d.tr.en));
+        const pairCount = Math.min(enTurns.length, unTrans.length);
+        for (let i = 0; i < pairCount; i++) {
+          const cleanEn = String(enTurns[i].chunks || '').replace(/\s*\|\s*/g, ' ').trim();
+          unTrans[i].tr = Object.assign({}, unTrans[i].tr || {}, { en: cleanEn });
+        }
+        course.dialogue = zhTurns;
+        changed = true;
+      } else if (zhTurns.length !== rawDlg.length) {
+        course.dialogue = zhTurns;
+        changed = true;
+      }
       (course.dialogue || []).forEach(d => {
         if (hasBrokenPinyin(d.pinyinDict) || hasBrokenPinyin(d.pinyinSandhi)) {
           const py = buildDialoguePinyin(d.chunks, vocab, extraLex);
@@ -5211,10 +5288,10 @@ The coordinate complex sentence “又……又……” is used before adjectiv
 
     window.addEventListener('resize', resizePointerCanvas);
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function bootstrapApp() {
       try {
-        // Load preferences
-        const prefRaw = localStorage.getItem(STORE_PREF);
+        // Load preferences (safe in sandboxed iframes where localStorage throws SecurityError)
+        const prefRaw = safeStorageGet(STORE_PREF);
         if (prefRaw) {
           const p = JSON.parse(prefRaw);
           if (typeof p.zoom === 'number') state.zoom = p.zoom;
@@ -5237,15 +5314,18 @@ The coordinate complex sentence “又……又……” is used before adjectiv
           state.viewMode = 'student';
           state.isStudentExport = true;
         } else {
-          const savedCustom = JSON.parse(localStorage.getItem(STORE_COURSES) || '[]');
+          let savedCustom = [];
+          try {
+            savedCustom = JSON.parse(safeStorageGet(STORE_COURSES) || '[]');
+          } catch (e) { savedCustom = []; }
           const validCustom = Array.isArray(savedCustom) ? savedCustom.filter(c => c && String(c.id || '').startsWith('custom-')) : [];
           let repaired = false;
           validCustom.forEach(c => { if (repairCustomCourse(c)) repaired = true; });
           courses = [...validCustom, LESSON_4_2, LESSON_4_1];
           if (repaired) {
-            try { localStorage.setItem(STORE_COURSES, JSON.stringify(validCustom)); } catch (e) {}
+            safeStorageSet(STORE_COURSES, JSON.stringify(validCustom));
           }
-          const savedActive = localStorage.getItem(STORE_ACTIVE);
+          const savedActive = safeStorageGet(STORE_ACTIVE);
           state.activeCourseId = (savedActive && courses.some(c => c.id === savedActive)) ? savedActive : LESSON_4_2.id;
         }
 
@@ -5275,7 +5355,12 @@ The coordinate complex sentence “又……又……” is used before adjectiv
       } catch (err) {
         console.error('Initialization error:', err);
       }
-    });
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
   </script>
 </body>
 </html>
