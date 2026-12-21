@@ -189,14 +189,15 @@
     }
     body.present-mode .topbar { display: none; }
     body.present-mode .stage { padding-top: 18px; }
-    .present-exit-pill {
+    /* Higher specificity so .btn's display:inline-flex does not override display:none outside Present Mode */
+    .btn.present-exit-pill {
       display: none;
       position: fixed;
       top: 12px;
       right: 14px;
       z-index: 80;
     }
-    body.present-mode .present-exit-pill { display: inline-flex; }
+    body.present-mode .btn.present-exit-pill { display: inline-flex; }
 
     /* =====================================================================
        3. BUTTONS, CONTROLS, BADGES, CARDS
