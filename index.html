@@ -461,11 +461,15 @@
     .py-t3 { color: var(--t3); }
     .py-t4 { color: var(--t4); }
     .py-t0 { color: var(--t0); }
+    .py-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
     .sandhi-mark {
       border-bottom: 1.5px dashed var(--vermilion);
       background: var(--vermilion-soft);
-      border-radius: 4px;
-      padding: 0 3px;
+      border-radius: 3px;
+      padding: 0 1px;
       cursor: help;
     }
 
@@ -573,15 +577,26 @@
       border-bottom: 1px solid var(--border);
     }
     .zh-text { font-size: 1.2rem; font-weight: 700; color: var(--ink); line-height: 1.55; }
-    .py-text { font-size: 0.85rem; font-weight: 600; line-height: 1.45; }
-    .chunk-sep { color: rgba(200, 75, 49, 0.55); margin: 0 5px; font-weight: 400; }
+    .py-text, .gloss-py {
+      font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: -0.01em;
+      word-spacing: 0.04em;
+      font-variant-ligatures: none;
+    }
+    .py-text { font-size: 0.85rem; font-weight: 600; line-height: 1.4; }
+    .chunk-sep { color: rgba(200, 75, 49, 0.55); margin: 0 4px; font-weight: 400; }
     .vocab-hl {
-      color: var(--vermilion);
       background: var(--vermilion-soft);
-      border-bottom: 1.5px solid rgba(200, 75, 49, 0.4);
-      border-radius: 5px;
-      padding: 0 3px;
+      color: var(--vermilion);
+      border-radius: 6px;
+      padding: 0 4px;
+      margin: 0 1px;
       cursor: pointer;
+      transition: background 0.14s ease, box-shadow 0.14s ease;
+    }
+    .vocab-hl:hover {
+      background: #F9DCD2;
+      box-shadow: 0 1px 4px rgba(201, 75, 52, 0.18);
     }
     .slide-stage {
       background: #FFFFFF;
@@ -847,7 +862,7 @@
       min-width: 68px;
     }
     .gloss-zh { font-size: 1.32rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
-    .gloss-py { font-size: 0.8rem; font-weight: 600; margin-top: 2px; }
+    .gloss-py { font-size: 0.8rem; font-weight: 600; margin-top: 2px; line-height: 1.3; }
     .gloss-tr {
       font-size: 0.78rem;
       color: var(--muted);
@@ -2307,30 +2322,45 @@
       spotData: null,
       listenOpts: [], listenTarget: '', listenFb: '', listenChosen: '',
       meaningOpts: [], meaningTarget: '', meaningAnswered: false, meaningCorrect: false, meaningChosen: '',
-      // 中英匹配试题
+      // Matching quiz
       pairSource: 'vocab', // vocab | hanzi
       pairExamMode: 'instant', // instant | exam
-      pairSize: 6, pairGroup: 0, pairRightMode: 'meaning', pairSeed: 1, pairKey: '',
-      pairLeft: [], pairRight: [], pairMatched: [], pairSelLeft: null, pairSelRight: null,
-      pairWrongPair: null, pairAttempts: 0, pairErrors: 0, pairStartAt: 0, pairElapsedSec: 0,
-      pairFinished: false, pairLastReveal: null, pairHideSummary: false,
-      pairLinks: {}, pairSubmitted: false,
-      // 汉字句子填空
+      pairSize: 4, // 4 | 6 | 'all'
+      pairGroup: 0,
+      pairSeed: 0,
+      pairKey: '',
+      pairLeft: [],
+      pairRight: [],
+      pairMatched: [],
+      pairSelLeft: null,
+      pairSelRight: null,
+      pairWrongPair: null,
+      pairAttempts: 0,
+      pairErrors: 0,
+      pairStartAt: 0,
+      pairElapsedSec: 0,
+      pairFinished: false,
+      pairLastReveal: null,
+      pairHideSummary: false,
+      pairLinks: {},
+      pairSubmitted: false,
+      pairRightMode: 'meaning', // meaning | both | pinyin
+      // Cloze
       clozeView: 'single', // single | all
       clozeIdx: 0,
-      clozeAnswers: {}, // { [courseId-i]: chosenWord }
-      clozeChecked: {}, // { [courseId-i]: true }
+      clozeAnswers: {},
+      clozeChecked: {},
       clozeSheetSubmitted: false,
       clozeOnlyWrong: false,
-      // 句子重排
+      // Reorder
       reorderView: 'single', // single | all
       reorderIdx: 0,
-      reorderOrders: {},   // { [courseId-i]: [chunkIdx, ...] }
-      reorderShuffles: {}, // { [courseId-i]: [chunkIdx, ...] }
-      reorderChecked: {},  // { [courseId-i]: 'ok' | 'bad' }
-      reorderReveal: {},   // { [courseId-i]: true }
+      reorderOrders: {},
+      reorderShuffles: {},
+      reorderChecked: {},
+      reorderReveal: {},
       dragReorder: null,
-      // 语法
+      // Grammar
       grSub: 'formula', // formula | blocks | mistakes | drills
       grModeIdx: 0,
       grExIdx: 0,
@@ -2345,24 +2375,50 @@
       drillVals: {},
       drillRefOpen: {},
       drillFb: {},
-      // 看图说话
+      // Speaking
       spSub: 'ladder', // ladder | tips | roleplay
       spLv: 1,
       spInput: '',
       spFeedback: null,
+      spShowSample: false,
       hotspotTip: '',
       rpHist: [],
-      // 电子教鞭
+      rpInput: '',
+      // Pointer canvas
       pointerBarOpen: false,
       pointerTool: 'mouse',
       strokes: [],
-      uploadUrl: null, uploadMime: null, draft: null
+      // Import / review
+      uploadUrl: null,
+      uploadMime: '',
+      draft: null
     };
 
-    const cur = () => state.courses.find(c => c.id === state.currentId) || LESSON_4_2;
-    const tr = o => typeof o === 'string' ? o : (o?.[state.lang] || o?.en || '');
-    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
+    // =========================================================================
+    // 3. Core Helpers & Pure Mandarin TTS (Cantonese strictly filtered)
+    // =========================================================================
+    function cur() {
+      return state.courses.find(c => c.id === state.currentId) || state.courses[0] || LESSON_4_2;
+    }
+    function tr(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      return obj[state.lang] || obj.en || Object.values(obj).find(Boolean) || '';
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+    function toast(msg, type = '') {
+      const wrap = document.getElementById('toast-wrap');
+      if (!wrap) return;
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2500);
+    }
     function savePrefs() {
       try {
         localStorage.setItem(STORE_PREF, JSON.stringify({
@@ -2374,80 +2430,249 @@
           lang: state.lang,
           apiKey: state.apiKey
         }));
-      } catch(e){}
+      } catch (e) {}
     }
-    function saveApiKey(v) { state.apiKey = v.trim(); savePrefs(); }
-
-    function toast(msg, type = 'info') {
-      const w = document.getElementById('toast-wrap');
-      const d = document.createElement('div');
-      d.className = `toast ${type}`;
-      d.textContent = msg;
-      w.appendChild(d);
-      setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 200); }, 2200);
+    function saveApiKey(v) {
+      state.apiKey = String(v || '').trim();
+      savePrefs();
     }
-
     function applyZoom() {
-      state.zoom = Math.max(0.85, Math.min(1.45, Math.round(state.zoom * 100) / 100));
-      document.documentElement.style.setProperty('--font-scale', state.zoom);
-      document.getElementById('zoom-val').textContent = Math.round(state.zoom * 100) + '%';
+      const z = Math.max(0.85, Math.min(1.5, Number(state.zoom) || 1.15));
+      state.zoom = z;
+      document.documentElement.style.setProperty('--font-scale', String(z));
+      const zv = document.getElementById('zoom-val');
+      if (zv) zv.textContent = Math.round(z * 100) + '%';
     }
-    function adjustZoom(d) { state.zoom += d; applyZoom(); }
+    function adjustZoom(delta) {
+      state.zoom = Math.round(Math.max(0.85, Math.min(1.5, state.zoom + delta)) * 20) / 20;
+      applyZoom();
+    }
 
-    // =========================================================================
-    // 3. 纯普通话 TTS 引擎（严格屏蔽粤语/香港方言）
-    // =========================================================================
+    let _speakGen = 0;
     function initMandarinVoice() {
-      if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const bad = /yue|zh-hk|hk|cantonese|粤语|廣東話|广东话|香港/i;
-      const mand = voices.filter(v => !bad.test(v.lang + ' ' + v.name) && /^zh(-cn|-hans|-sg)?|^cmn/i.test(v.lang));
-      const pick = mand.find(v => /zh-CN|cmn-Hans-CN/i.test(v.lang)) || mand[0] || voices.find(v => /^zh/i.test(v.lang) && !bad.test(v.name)) || null;
-      state.voice = pick;
       const badge = document.getElementById('voice-badge');
-      if (badge) badge.textContent = pick ? `Voice: ${pick.name} (${pick.lang})` : 'No dedicated Mandarin voice detected; using system Chinese default.';
+      if (!('speechSynthesis' in window)) {
+        if (badge) badge.textContent = 'Speech synthesis unavailable in this browser';
+        return null;
+      }
+      const voices = window.speechSynthesis.getVoices() || [];
+      const rejectRe = /cantonese|yue|hong\s*kong|zh[-_]?hk|zh[-_]?mo/i;
+      const candidates = voices.filter(v => {
+        const meta = `${v.name || ''} ${v.lang || ''}`;
+        if (rejectRe.test(meta)) return false;
+        return /^(zh|cmn)/i.test(v.lang || '') || /mandarin|putonghua|chinese|普通话|中文/i.test(v.name || '');
+      });
+      const score = v => {
+        const lang = (v.lang || '').toLowerCase();
+        const name = (v.name || '').toLowerCase();
+        let sc = 0;
+        if (lang === 'zh-cn' || lang.startsWith('cmn-hans') || lang === 'cmn-cn') sc += 50;
+        else if (lang.startsWith('cmn') || lang.includes('hans')) sc += 35;
+        else if (lang === 'zh-tw' || lang === 'zh') sc += 15;
+        if (/xiaoxiao|yunxi|huihui|kangkang|ting-?ting|yaoyao|google|natural|neural|普通话|putonghua/.test(name)) sc += 20;
+        return sc;
+      };
+      candidates.sort((a, b) => score(b) - score(a));
+      state.voice = candidates[0] || null;
+      if (badge) {
+        badge.textContent = state.voice
+          ? `Voice: ${state.voice.name} (${state.voice.lang})`
+          : 'No Mandarin voice detected (using default zh-CN)';
+      }
+      return state.voice;
     }
 
-    function setTtsRate(r) {
-      state.ttsRate = r;
-      document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.rate) === r));
-      toast(`Speed set to ${r}×`);
+    function setTtsRate(rate) {
+      state.ttsRate = rate;
+      document.querySelectorAll('[data-rate]').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.rate) === Number(rate));
+      });
+      toast(`Speed set to ${rate}×`, 'ok');
     }
 
     function speak(text, opts = {}) {
-      if (!text || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const clean = String(text).replace(/\|/g, '，').replace(/\s+/g, '');
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'zh-CN';
-      u.rate = opts.rate || state.ttsRate;
-      if (state.voice) u.voice = state.voice;
+      const raw = String(text || '').trim();
+      const onEnd = typeof opts.onEnd === 'function' ? opts.onEnd : null;
+      if (!raw || !('speechSynthesis' in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      const myGen = ++_speakGen;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      if (!state.voice) initMandarinVoice();
+      const segments = state.showChunks && raw.includes('|')
+        ? raw.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean)
+        : [raw.replace(/\s*\|\s*/g, '')];
       state.playingKey = opts.key || '';
-      u.onend = () => { state.playingKey = ''; if (opts.onEnd) opts.onEnd(); };
-      u.onerror = () => { state.playingKey = ''; };
-      window.speechSynthesis.speak(u);
+
+      let idx = 0;
+      const playSeg = () => {
+        if (myGen !== _speakGen) return;
+        if (idx >= segments.length) {
+          state.playingKey = '';
+          if (onEnd) onEnd();
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(segments[idx++]);
+        u.lang = state.voice?.lang || 'zh-CN';
+        if (state.voice) u.voice = state.voice;
+        u.rate = state.ttsRate || 0.7;
+        u.onend = () => {
+          if (myGen !== _speakGen) return;
+          if (idx < segments.length) setTimeout(playSeg, 180);
+          else { state.playingKey = ''; if (onEnd) onEnd(); }
+        };
+        u.onerror = () => {
+          if (myGen !== _speakGen) return;
+          state.playingKey = '';
+          if (onEnd) onEnd();
+        };
+        try { window.speechSynthesis.speak(u); } catch (e) { if (onEnd) onEnd(); }
+      };
+      playSeg();
+    }
+
+    // Standard Mandarin pinyin syllable set + DP splitter for tone coloring without breaking syllables
+    const PINYIN_SYLLABLES = new Set((
+      'a o e ai ei ao ou an en ang eng er ' +
+      'ba bo bai bei bao ban ben bang beng bi bie biao bian bin bing bu ' +
+      'pa po pai pei pao pou pan pen pang peng pi pie piao pian pin ping pu ' +
+      'ma mo me mai mei mao mou man men mang meng mi mie miao miu mian min ming mu ' +
+      'fa fo fei fou fan fen fang feng fu ' +
+      'da de dai dei dao dou dan den dang deng dong di die diao diu dian ding du duo dui duan dun ' +
+      'ta te tai tei tao tou tan tang teng tong ti tie tiao tian ting tu tuo tui tuan tun ' +
+      'na ne nai nei nao nou nan nen nang neng nong ni nie niao niu nian nin niang ning nu nuo nuan nun nü nüe ' +
+      'la le lai lei lao lou lan lang leng long li lia lie liao liu lian lin liang ling lu luo luan lun lü lüe ' +
+      'ga ge gai gei gao gou gan gen gang geng gong gu gua guo guai gui guan gun guang ' +
+      'ka ke kai kei kao kou kan ken kang keng kong ku kua kuo kuai kui kuan kun kuang ' +
+      'ha he hai hei hao hou han hen hang heng hong hu hua huo huai hui huan hun huang ' +
+      'ji jia jie jiao jiu jian jin jiang jing jiong ju jue juan jun ' +
+      'qi qia qie qiao qiu qian qin qiang qing qiong qu que quan qun ' +
+      'xi xia xie xiao xiu xian xin xiang xing xiong xu xue xuan xun ' +
+      'zha zhe zhi zhai zhei zhao zhou zhan zhen zhang zheng zhong zhu zhua zhuo zhuai zhui zhuan zhun zhuang ' +
+      'cha che chi chai chao chou chan chen chang cheng chong chu chua chuo chuai chui chuan chun chuang ' +
+      'sha she shi shai shei shao shou shan shen shang sheng shu shua shuo shuai shui shuan shun shuang ' +
+      're ri rao rou ran ren rang reng rong ru rua ruo rui ruan run ' +
+      'za ze zi zai zei zao zou zan zen zang zeng zong zu zuo zui zuan zun ' +
+      'ca ce ci cai cao cou can cen cang ceng cong cu cuo cui cuan cun ' +
+      'sa se si sai sao sou san sen sang seng song su suo sui suan sun ' +
+      'ya yo ye yao you yan yang ying yong yi yin yu yue yuan yun ' +
+      'wa wo wai wei wan wen wang weng wu'
+    ).split(/\s+/));
+
+    const TONE_CHAR_MAP = {
+      'ā':['a',1],'á':['a',2],'ǎ':['a',3],'à':['a',4],
+      'ē':['e',1],'é':['e',2],'ě':['e',3],'è':['e',4],
+      'ī':['i',1],'í':['i',2],'ǐ':['i',3],'ì':['i',4],
+      'ō':['o',1],'ó':['o',2],'ǒ':['o',3],'ò':['o',4],
+      'ū':['u',1],'ú':['u',2],'ǔ':['u',3],'ù':['u',4],
+      'ǖ':['ü',1],'ǘ':['ü',2],'ǚ':['ü',3],'ǜ':['ü',4]
+    };
+
+    const ZERO_INIT_SYL = new Set(['a','o','e','ai','ei','ao','ou','an','en','ang','eng','er']);
+
+    function getToneNum(syl) {
+      const s = String(syl || '').normalize('NFC').toLowerCase();
+      for (let i = 0; i < s.length; i++) {
+        if (TONE_CHAR_MAP[s[i]]) return TONE_CHAR_MAP[s[i]][1];
+      }
+      return 0;
+    }
+
+    function splitPinyinSyllables(word) {
+      const norm = String(word || '').normalize('NFC');
+      if (!norm) return null;
+      if (norm.includes("'")) {
+        const parts = norm.split("'").filter(Boolean);
+        const out = [];
+        for (const pt of parts) {
+          const sub = splitPinyinSyllables(pt);
+          if (!sub) return null;
+          out.push(...sub);
+        }
+        return out.length ? out : null;
+      }
+      let base = '';
+      const tones = [];
+      for (let i = 0; i < norm.length; i++) {
+        const ch = norm[i].toLowerCase();
+        const tm = TONE_CHAR_MAP[ch];
+        if (tm) { base += tm[0]; tones.push(tm[1]); }
+        else if ((ch >= 'a' && ch <= 'z') || ch === 'ü') { base += ch; tones.push(0); }
+        else return null;
+      }
+      const n = base.length;
+      if (!n) return null;
+      const dp = Array(n + 1).fill(Infinity);
+      const prev = Array(n + 1).fill(-1);
+      dp[0] = 0;
+      for (let i = 0; i < n; i++) {
+        if (!Number.isFinite(dp[i])) continue;
+        let tCnt = 0;
+        const maxLen = Math.min(7, n - i);
+        for (let len = 1; len <= maxLen; len++) {
+          if (tones[i + len - 1] > 0) tCnt++;
+          if (tCnt > 1) break;
+          const seg = base.slice(i, i + len);
+          let isValid = PINYIN_SYLLABLES.has(seg);
+          let erhua = false;
+          if (!isValid && len >= 2 && seg.endsWith('r')) {
+            const stem = seg.slice(0, -1);
+            if (stem !== 'er' && PINYIN_SYLLABLES.has(stem)) { isValid = true; erhua = true; }
+          }
+          if (!isValid) continue;
+          const cost = dp[i] + 100 + (erhua ? 10 : 0) + (i > 0 && ZERO_INIT_SYL.has(seg) ? 3 : 0);
+          if (cost < dp[i + len]) { dp[i + len] = cost; prev[i + len] = i; }
+        }
+      }
+      if (!Number.isFinite(dp[n])) return null;
+      const res = [];
+      for (let pos = n; pos > 0; pos = prev[pos]) res.push(norm.slice(prev[pos], pos));
+      res.reverse();
+      return res;
     }
 
     function colorPy(py, sandhiNotes = []) {
       if (!py) return '';
-      if (!state.colorTones) return esc(py);
-      const tMap = [
-        { re: /[āēīōūǖĀĒĪŌŪǕ]/, cls: 'py-t1' },
-        { re: /[áéíóúǘÁÉÍÓÚǗ]/, cls: 'py-t2' },
-        { re: /[ǎěǐǒǔǚǍĚǏǑǓǙ]/, cls: 'py-t3' },
-        { re: /[àèìòùǜÀÈÌÒÙǛ]/, cls: 'py-t4' }
-      ];
-      return py.split(/(\s+|\|)/).map(tok => {
-        if (!tok || /^\s+$/.test(tok)) return tok;
-        if (tok === '|') return state.showChunks ? `<span class="chunk-sep">|</span>` : ' ';
-        const hit = tMap.find(m => m.re.test(tok));
-        const cls = hit ? hit.cls : (/^[a-zA-ZüÜ]+$/.test(tok) ? 'py-t0' : '');
-        const sn = sandhiNotes.find(n => n.target === tok);
-        if (sn && state.useSandhi) {
-          return `<span class="${cls} sandhi-mark" title="${esc(sn.rule)}">${esc(tok)}</span>`;
+      if (!state.colorTones) return esc(String(py).replace(/\s+([,.;:?!)\]])/g, '$1').replace(/([(\[])\s+/g, '$1'));
+      const rawTokens = String(py).trim().split(/\s+/).filter(Boolean);
+      const out = [];
+      const noSpaceBefore = /^[,.;:?!)\]]+$/;
+      const noSpaceAfter = /^[(\[]+$/;
+      const toneCls = ['', 'py-t1', 'py-t2', 'py-t3', 'py-t4'];
+
+      rawTokens.forEach(tok => {
+        if (tok === '|') {
+          if (state.showChunks) out.push((out.length ? ' ' : '') + '<span class="chunk-sep">|</span>');
+          return;
         }
-        return cls ? `<span class="${cls}">${esc(tok)}</span>` : esc(tok);
-      }).join('');
+        const prev = out.length ? out[out.length - 1] : '';
+        const attachTight = noSpaceBefore.test(tok) || noSpaceAfter.test(prev);
+        const prefixSpace = (out.length && !attachTight) ? ' ' : '';
+
+        const m = tok.match(/^([("'“‘\[]*)([^)"'”’\].,;:?!]+)([)"'”’\].,;:?!]*)$/);
+        if (!m) {
+          out.push(prefixSpace + esc(tok));
+          return;
+        }
+        const lead = m[1], core = m[2], trail = m[3];
+        const syls = splitPinyinSyllables(core);
+        if (!syls) {
+          out.push(prefixSpace + esc(tok));
+          return;
+        }
+        const inner = syls.map(syl => {
+          const tn = getToneNum(syl);
+          const cls = tn > 0 ? toneCls[tn] : 'py-t0';
+          const sn = (sandhiNotes || []).find(n => n.target === syl);
+          if (sn && state.useSandhi) {
+            return `<span class="${cls} sandhi-mark" title="${esc(sn.rule)}">${esc(syl)}</span>`;
+          }
+          return `<span class="${cls}">${esc(syl)}</span>`;
+        }).join('');
+        out.push(prefixSpace + `<span class="py-word">${esc(lead)}${inner}${esc(trail)}</span>`);
+      });
+      return out.join('');
     }
 
     function syncHeader() {
@@ -4515,132 +4740,274 @@
             <button class="btn btn-sm" onclick="voiceInput()">🎤 Voice Input</button>
             <button class="btn btn-primary btn-sm" onclick="submitSp()">Feedback</button>
           </div>
+          <div class="flex flex-wrap justify-between items-center gap-2 mt-2">
+            <button class="btn btn-sm" onclick="state.spShowSample=!state.spShowSample;renderSpeaking()">${state.spShowSample ? 'Hide Sample' : 'Show Sample'}</button>
+            <button class="btn btn-sm" onclick="speak(cur().speaking.sample)">🔊 Read Sample</button>
+          </div>
+          ${state.spShowSample ? `<div class="card-warm small mt-2" style="background:var(--ok-bg);border-color:var(--ok-border)"><strong style="color:var(--ok)">Sample:</strong> ${esc(sp.sample)}</div>` : ''}
           ${state.spFeedback ? `
-            <div class="grid-2 mt-2" style="gap:8px">
-              <div class="card-warm small"><strong>Your version:</strong><br/>${esc(state.spFeedback.mine)}</div>
-              <div class="card-warm small" style="background:var(--ok-bg);border-color:var(--ok-border)"><strong>More natural:</strong><br/>${esc(state.spFeedback.better)}</div>
+            <div class="grid-2 mt-3" style="gap:8px">
+              <div class="card-warm small"><strong>Your response:</strong><div class="mt-2">${esc(state.spFeedback.user)}</div></div>
+              <div class="card-warm small" style="background:var(--ok-bg);border-color:var(--ok-border)"><strong>Suggested polish:</strong><div class="mt-2">${esc(state.spFeedback.polish)}</div><div class="muted mt-2">${esc(state.spFeedback.tip)}</div></div>
             </div>
           ` : ''}
         `;
       } else if (state.spSub === 'tips') {
-        right = sp.tips.map(t => `
-          <div class="card-warm mt-2">
-            <div class="flex justify-between items-center"><strong style="color:var(--ink)">${esc(t.zh)}</strong><button class="btn btn-sm" onclick="speak('${esc(t.zh.split('≈')[0])}')">🔊</button></div>
-            <div class="small muted mt-2">${esc(tr(t.tr))}</div>
-          </div>
-        `).join('');
-      } else {
         right = `
-          <div class="card-warm" style="min-height:140px;max-height:240px;overflow-y:auto">
-            ${state.rpHist.length ? state.rpHist.map(m => `<div style="margin-bottom:8px;text-align:${m.who==='me'?'right':'left'}"><span class="badge ${m.who==='me'?'badge-i':'badge-v'}" style="font-size:0.86rem;padding:6px 11px;cursor:pointer" onclick="speak('${esc(m.text)}')">${esc(m.name)}: ${esc(m.text)}</span></div>`).join('') : `<div class="small muted">Send a message in Chinese to start role-playing!</div>`}
+          <div style="display:flex;flex-direction:column;gap:10px">
+            ${(sp.tips || []).map((tp, ti) => `
+              <div class="card-warm">
+                <div class="flex justify-between items-center gap-2">
+                  <strong style="color:var(--ink);font-size:1rem">${esc(tp.zh)}</strong>
+                  <button class="btn btn-sm" onclick="speak(cur().speaking.tips[${ti}]?.zh)">🔊</button>
+                </div>
+                <div class="small muted mt-2">${esc(tr(tp.tr))}</div>
+              </div>
+            `).join('') || '<div class="small muted">No speaking tips for this lesson.</div>'}
           </div>
-          <div class="flex gap-2 mt-2">
-            <input id="rp-in" class="input" placeholder="Type your line in Chinese…" onkeydown="if(event.key==='Enter')sendRp()" />
-            <button class="btn btn-ink btn-sm" onclick="sendRp()">Send</button>
+        `;
+      } else {
+        const starter = (cur().dialogue && cur().dialogue[0]?.chunks?.replace(/\s*\|\s*/g, '')) || '你好！你今天想聊什么？';
+        const hist = state.rpHist.length ? state.rpHist : [{ role: 'ai', text: starter }];
+        right = `
+          <div style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding-right:4px">
+            ${hist.map((m, mi) => `
+              <div class="card-warm small" style="align-self:${m.role==='user'?'flex-end':'flex-start'};max-width:88%;background:${m.role==='user'?'var(--ink-soft)':'var(--paper-tray-soft)'}">
+                <div class="flex justify-between items-center gap-2">
+                  <strong>${m.role==='user'?'You':'Partner'}</strong>
+                  <button class="btn btn-sm" style="padding:1px 6px" onclick="speak(this.dataset.say)" data-say="${esc(m.text)}">🔊</button>
+                </div>
+                <div class="mt-2">${esc(m.text)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex gap-2 mt-3">
+            <input id="rp-in" class="input" placeholder="Reply in Chinese…" value="${esc(state.rpInput)}" oninput="state.rpInput=this.value" onkeydown="if(event.key==='Enter')sendRoleplay()" />
+            <button class="btn btn-primary btn-sm" onclick="sendRoleplay()">Send</button>
+            <button class="btn btn-sm" onclick="state.rpHist=[];renderSpeaking()">Reset</button>
           </div>
         `;
       }
 
       document.getElementById('panel-speaking').innerHTML = `
+        <div class="subbar">
+          <div class="seg-group">
+            <button class="seg-btn ${state.spSub==='ladder'?'active':''}" onclick="state.spSub='ladder';renderSpeaking()">Scaffolding</button>
+            <button class="seg-btn ${state.spSub==='tips'?'active':''}" onclick="state.spSub='tips';renderSpeaking()">Speaking Tips</button>
+            <button class="seg-btn ${state.spSub==='roleplay'?'active':''}" onclick="state.spSub='roleplay';renderSpeaking()">Role-Play</button>
+          </div>
+          <button class="btn btn-sm" onclick="openLightbox()">🔍 Zoom Picture</button>
+        </div>
+
         <div class="grid-speaking">
           <div class="card">
-            <div class="flex justify-between items-center" style="margin-bottom:10px">
-              <strong style="color:var(--ink)">${esc(cur().title)}</strong>
-              <button class="btn btn-sm" onclick="openLightbox()">🔍 Zoom Image</button>
-            </div>
-            ${cur().screenshot ? `<img src="${cur().screenshot}" style="width:100%;max-height:320px;object-fit:contain;border-radius:14px" />` : sceneSvg(true)}
-            ${state.hotspotTip ? `<div class="card-warm mt-2" style="background:var(--vermilion-soft);color:var(--vermilion);font-weight:700">💡 ${esc(state.hotspotTip)}</div>` : ''}
+            ${sceneSvg(true)}
+            ${state.hotspotTip ? `
+              <div class="card-warm small mt-2" style="background:var(--vermilion-soft);border-color:#F2C9BC;color:var(--ink)">
+                💡 ${esc(state.hotspotTip)}
+              </div>
+            ` : ''}
           </div>
-          <div class="card">
-            <div class="seg-group" style="width:100%;margin-bottom:10px">
-              <button class="seg-btn ${state.spSub==='ladder'?'active':''}" onclick="state.spSub='ladder';renderSpeaking()">Scaffolding</button>
-              <button class="seg-btn ${state.spSub==='tips'?'active':''}" onclick="state.spSub='tips';renderSpeaking()">Speaking Tips</button>
-              <button class="seg-btn ${state.spSub==='roleplay'?'active':''}" onclick="state.spSub='roleplay';renderSpeaking()">Role-Play</button>
-            </div>
-            ${right}
-          </div>
+          <div class="card">${right}</div>
         </div>
       `;
     }
 
     function openLightbox() {
-      document.getElementById('lightbox-body').innerHTML = cur().screenshot ? `<img src="${cur().screenshot}" style="width:100%;max-height:74vh;object-fit:contain" />` : sceneSvg(false);
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-    }
-    function voiceInput() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { toast('Speech recognition is not supported in this browser', 'warn'); return; }
-      const r = new SR(); r.lang = 'zh-CN';
-      r.onresult = e => { state.spInput += e.results[0][0].transcript; renderSpeaking(); };
-      r.start(); toast('Listening… speak Chinese now');
-    }
-    function submitSp() {
-      if (!state.spInput.trim()) { toast('Please enter a description first', 'warn'); return; }
-      state.spFeedback = { mine: state.spInput, better: cur().speaking.sample };
-      renderSpeaking();
-    }
-    function sendRp() {
-      const inp = document.getElementById('rp-in');
-      const t = inp.value.trim(); if (!t) return;
-      state.rpHist.push({ who:'me', name:'Me', text:t });
-      const customReplies = cur().speaking?.replies;
-      const lines = (Array.isArray(customReplies) && customReplies.length) ? customReplies
-        : cur().sceneType === 'grassland'
-          ? ['这个主意好！你多久没骑马了？', '草原一点儿也不冷，晚上还可以看月亮！', '我们还要不要带一件外套？']
-          : ['太好了！你的箱子里还要放什么？', '一出门就能看见牛和羊！别忘了带相机。', '星期六上午十点一刻起飞，你准备好了吗？'];
-      const r = lines[state.rpHist.length % lines.length];
-      state.rpHist.push({ who:'bot', name:'Partner', text:r });
-      renderSpeaking(); speak(r);
+      const body = document.getElementById('lightbox-body');
+      const modal = document.getElementById('lightbox-modal');
+      if (!body || !modal) return;
+      body.innerHTML = `${sceneSvg(false)}<div class="small muted mt-2" style="text-align:center">${esc(cur().title)} · ${esc(cur().lessonNumber || '')}</div>`;
+      modal.classList.remove('hidden');
     }
 
-    // =========================================================================
-    // 9. 导入弹窗（截图 OCR + 全模块 Markdown 自动解析）+ 导出离线学生版
-    // =========================================================================
-    // Compact reusable HSK 1-2 lexicon for automatic gloss & pinyin mapping on imported lessons
+    function voiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { toast('Voice input is not supported in this browser', 'warn'); return; }
+      try {
+        const rec = new SR();
+        rec.lang = 'zh-CN';
+        rec.interimResults = false;
+        toast('Listening (Mandarin)…');
+        rec.onresult = e => {
+          const text = e.results?.[0]?.[0]?.transcript || '';
+          state.spInput = (state.spInput ? state.spInput + ' ' : '') + text;
+          renderSpeaking();
+          toast('Captured speech!', 'ok');
+        };
+        rec.onerror = () => toast('Could not capture speech — try again', 'warn');
+        rec.start();
+      } catch (e) {
+        toast('Microphone unavailable', 'warn');
+      }
+    }
+
+    function submitSp() {
+      const user = (state.spInput || '').trim();
+      if (!user) { toast('Write or speak a description first', 'warn'); return; }
+      const sp = cur().speaking || {};
+      const keyList = (sp.chips && sp.chips.length ? sp.chips : sp.lv2) || [];
+      const used = keyList.filter(k => user.includes(k));
+      const missing = keyList.filter(k => !user.includes(k)).slice(0, 3);
+      const tip = missing.length
+        ? `Great start! Used ${used.length}/${keyList.length} target words. Try adding: ${missing.join(' / ')}.`
+        : `Awesome! You included all target keywords cleanly.`;
+      const polished = user
+        .replace('有点儿也不', '一点儿也不')
+        .replace('很一样', '一样')
+        .replace('一样很', '一样');
+      state.spFeedback = {
+        user,
+        polish: polished !== user ? polished : (sp.sample || user),
+        tip
+      };
+      playToneFeedback(true);
+      renderSpeaking();
+    }
+
+    function sendRoleplay() {
+      const text = (state.rpInput || '').trim();
+      if (!text) return;
+      const lines = (cur().dialogue || []).map(d => d.chunks.replace(/\s*\|\s*/g, ''));
+      const starter = lines[0] || '你好！你今天想聊什么？';
+      if (!state.rpHist.length) state.rpHist.push({ role: 'ai', text: starter });
+      state.rpHist.push({ role: 'user', text });
+      const pool = (cur().speaking?.replies && cur().speaking.replies.length) ? cur().speaking.replies : lines.slice(1);
+      const replyIdx = Math.min(state.rpHist.filter(m => m.role === 'user').length - 1, Math.max(0, pool.length - 1));
+      const reply = pool[replyIdx] || '说得很好！你还可以再多说一句吗？';
+      state.rpHist.push({ role: 'ai', text: reply });
+      state.rpInput = '';
+      renderSpeaking();
+      speak(reply);
+    }
+
+    // Compact reusable HSK 1-3 lexicon for automatic gloss & pinyin mapping on imported lessons
     const HSK_MINI_LEX = {
-      '这个': { py:'zhè ge', en:'this' }, '那个': { py:'nà ge', en:'that' }, '你们': { py:'nǐ men', en:'you (pl.)' },
-      '我们': { py:'wǒ men', en:'we' }, '他们': { py:'tā men', en:'they' }, '咱们': { py:'zán men', en:'we' },
-      '什么': { py:'shén me', en:'what' }, '怎么': { py:'zěn me', en:'how' }, '这么': { py:'zhè me', en:'so / this' },
-      '那么': { py:'nà me', en:'so / that' }, '哪儿': { py:'nǎr', en:'where' }, '这里': { py:'zhè lǐ', en:'here' },
-      '那里': { py:'nà lǐ', en:'there' }, '现在': { py:'xiàn zài', en:'now' }, '今天': { py:'jīn tiān', en:'today' },
-      '明天': { py:'míng tiān', en:'tomorrow' }, '昨天': { py:'zuó tiān', en:'yesterday' }, '可以': { py:'kě yǐ', en:'can / okay' },
-      '问题': { py:'wèn tí', en:'problem' }, '没问题': { py:'méi wèn tí', en:'no problem' }, '谢谢': { py:'xiè xie', en:'thanks' },
-      '中国': { py:'Zhōng guó', en:'China' }, '绿茶': { py:'lǜ chá', en:'green tea' }, '红茶': { py:'hóng chá', en:'black tea' },
-      '茶': { py:'chá', en:'tea' }, '饺子': { py:'jiǎo zi', en:'dumplings' }, '包子': { py:'bāo zi', en:'steamed bun' },
-      '面条儿': { py:'miàn tiáor', en:'noodles' }, '面条': { py:'miàn tiáo', en:'noodles' }, '饭馆': { py:'fàn guǎn', en:'restaurant' },
-      '超市': { py:'chāo shì', en:'supermarket' }, '商店': { py:'shāng diàn', en:'store' }, '东西': { py:'dōng xi', en:'things' },
-      '汉字': { py:'hàn zì', en:'Chinese characters' }, '女孩儿': { py:'nǚ háir', en:'girl' }, '男孩儿': { py:'nán háir', en:'boy' },
-      '漂亮': { py:'piào liang', en:'pretty' }, '便宜': { py:'pián yi', en:'cheap' }, '好吃': { py:'hǎo chī', en:'delicious' },
-      '干净': { py:'gān jìng', en:'clean' }, '好看': { py:'hǎo kàn', en:'good-looking' }, '有意思': { py:'yǒu yì si', en:'interesting' },
-      '点儿': { py:'diǎnr', en:'a little' }, '一点儿': { py:'yì diǎnr', en:'a bit' }, '有点儿': { py:'yóu diǎnr', en:'a little bit' },
-      '还真是': { py:'hái zhēn shì', en:'really is' }, '看看': { py:'kàn kan', en:'take a look' }, '写得': { py:'xiě de', en:'write (comp.)' },
-      '点菜': { py:'diǎn cài', en:'order food' }, '买东西': { py:'mǎi dōng xi', en:'shop' }, '手机': { py:'shǒu jī', en:'phone' },
-      '宾馆': { py:'bīn guǎn', en:'hotel' }, '房间': { py:'fáng jiān', en:'room' }, '学校': { py:'xué xiào', en:'school' },
-      '老师': { py:'lǎo shī', en:'teacher' }, '朋友': { py:'péng you', en:'friend' }, '医生': { py:'yī shēng', en:'doctor' },
-      '医院': { py:'yī yuàn', en:'hospital' }, '工作': { py:'gōng zuò', en:'work' }, '喜欢': { py:'xǐ huan', en:'like' },
-      '高兴': { py:'gāo xìng', en:'happy' }, '舒服': { py:'shū fu', en:'comfortable' }, '聪明': { py:'cōng ming', en:'clever' },
-      '热情': { py:'rè qíng', en:'warm / enthusiastic' }, '天气': { py:'tiān qì', en:'weather' }, '时间': { py:'shí jiān', en:'time' },
-      '飞机': { py:'fēi jī', en:'plane' }, '没有': { py:'méi yǒu', en:'not have' }, '不是': { py:'bú shì', en:'is not' },
-      '不要': { py:'bú yào', en:'don’t want' }, '别客气': { py:'bié kè qi', en:'you’re welcome' },
+      '王一雪': { py:'Wáng Yīxuě', en:'Wang Yixue' }, '一雪姐': { py:'Yīxuě jiě', en:'sister Yixue' },
+      '一雪': { py:'Yīxuě', en:'Yixue' }, '白家月': { py:'Bái Jiāyuè', en:'Bai Jiayue' },
+      '家月': { py:'Jiāyuè', en:'Jiayue' }, '刘明': { py:'Liú Míng', en:'Liu Ming' },
+      '李文': { py:'Lǐ Wén', en:'Li Wen' }, '杨同乐': { py:'Yáng Tónglè', en:'Yang Tongle' },
+      '王一飞': { py:'Wáng Yīfēi', en:'Wang Yifei' }, '小语': { py:'Xiǎoyǔ', en:'Xiaoyu' },
+      '这个': { py:'zhège', en:'this' }, '那个': { py:'nàge', en:'that' }, '你们': { py:'nǐmen', en:'you (pl.)' },
+      '我们': { py:'wǒmen', en:'we' }, '他们': { py:'tāmen', en:'they' }, '咱们': { py:'zánmen', en:'we' },
+      '什么': { py:'shénme', en:'what' }, '为什么': { py:'wèishénme', en:'why' }, '怎么': { py:'zěnme', en:'how' },
+      '怎么样': { py:'zěnmeyàng', en:'how about it' }, '这么': { py:'zhème', en:'so / this' }, '那么': { py:'nàme', en:'so / that' },
+      '哪儿': { py:'nǎr', en:'where' }, '这儿': { py:'zhèr', en:'here' }, '那儿': { py:'nàr', en:'there' },
+      '这里': { py:'zhèlǐ', en:'here' }, '那里': { py:'nàlǐ', en:'there' }, '现在': { py:'xiànzài', en:'now' },
+      '今天': { py:'jīntiān', en:'today' }, '明天': { py:'míngtiān', en:'tomorrow' }, '昨天': { py:'zuótiān', en:'yesterday' },
+      '可以': { py:'kěyǐ', en:'can / okay' }, '问题': { py:'wèntí', en:'problem' }, '没问题': { py:'méi wèntí', en:'no problem' },
+      '谢谢': { py:'xièxie', en:'thanks' }, '不客气': { py:'bú kèqi', en:'you’re welcome' }, '别客气': { py:'bié kèqi', en:'don’t be polite' },
+      '对不起': { py:'duìbuqǐ', en:'sorry' }, '没关系': { py:'méi guānxi', en:'it’s okay' },
+      '中国': { py:'Zhōngguó', en:'China' }, '绿茶': { py:'lǜchá', en:'green tea' }, '红茶': { py:'hóngchá', en:'black tea' },
+      '饺子': { py:'jiǎozi', en:'dumplings' }, '包子': { py:'bāozi', en:'steamed bun' },
+      '面条儿': { py:'miàntiáor', en:'noodles' }, '面条': { py:'miàntiáo', en:'noodles' },
+      '饭馆': { py:'fànguǎn', en:'restaurant' }, '超市': { py:'chāoshì', en:'supermarket' },
+      '商店': { py:'shāngdiàn', en:'store' }, '东西': { py:'dōngxi', en:'things' }, '汉字': { py:'hànzì', en:'Chinese characters' },
+      '女孩儿': { py:'nǚháir', en:'girl' }, '男孩儿': { py:'nánháir', en:'boy' },
+      '漂亮': { py:'piàoliang', en:'pretty' }, '便宜': { py:'piányi', en:'cheap' }, '好吃': { py:'hǎochī', en:'delicious' },
+      '干净': { py:'gānjìng', en:'clean' }, '好看': { py:'hǎokàn', en:'good-looking' }, '有意思': { py:'yǒu yìsi', en:'interesting' },
+      '点儿': { py:'diǎnr', en:'a little' }, '一点儿': { py:'yìdiǎnr', en:'a bit' }, '有点儿': { py:'yóudiǎnr', en:'a little bit' },
+      '还真是': { py:'hái zhēn shì', en:'really is' }, '看看': { py:'kànkan', en:'take a look' }, '写得': { py:'xiě de', en:'write (comp.)' },
+      '点菜': { py:'diǎncài', en:'order food' }, '买东西': { py:'mǎi dōngxi', en:'shop' }, '吃饭': { py:'chīfàn', en:'eat a meal' },
+      '菜单': { py:'càidān', en:'menu' }, '客气': { py:'kèqi', en:'polite' }, '饮料': { py:'yǐnliào', en:'drink' }, '好久': { py:'hǎojiǔ', en:'for a long time' },
+      '手机': { py:'shǒujī', en:'phone' }, '宾馆': { py:'bīnguǎn', en:'hotel' }, '房间': { py:'fángjiān', en:'room' },
+      '学校': { py:'xuéxiào', en:'school' }, '老师': { py:'lǎoshī', en:'teacher' }, '朋友': { py:'péngyou', en:'friend' },
+      '医生': { py:'yīshēng', en:'doctor' }, '医院': { py:'yīyuàn', en:'hospital' }, '工作': { py:'gōngzuò', en:'work' },
+      '喜欢': { py:'xǐhuan', en:'like' }, '高兴': { py:'gāoxìng', en:'happy' }, '舒服': { py:'shūfu', en:'comfortable' },
+      '聪明': { py:'cōngming', en:'clever' }, '热情': { py:'rèqíng', en:'warm / enthusiastic' },
+      '天气': { py:'tiānqì', en:'weather' }, '时间': { py:'shíjiān', en:'time' }, '时候': { py:'shíhou', en:'time / when' },
+      '飞机': { py:'fēijī', en:'plane' }, '没有': { py:'méiyǒu', en:'not have' }, '不是': { py:'búshì', en:'is not' },
+      '不要': { py:'búyào', en:'don’t want' }, '知道': { py:'zhīdào', en:'know' }, '觉得': { py:'juéde', en:'feel / think' },
+      '应该': { py:'yīnggāi', en:'should' }, '已经': { py:'yǐjīng', en:'already' }, '因为': { py:'yīnwèi', en:'because' },
+      '所以': { py:'suǒyǐ', en:'so' }, '但是': { py:'dànshì', en:'but' }, '虽然': { py:'suīrán', en:'although' },
+      '如果': { py:'rúguǒ', en:'if' }, '认识': { py:'rènshi', en:'know (sb.)' }, '告诉': { py:'gàosu', en:'tell' },
+      '意思': { py:'yìsi', en:'meaning' }, '注意': { py:'zhùyì', en:'pay attention' }, '主意': { py:'zhǔyi', en:'idea' },
       '我': { py:'wǒ', en:'I' }, '你': { py:'nǐ', en:'you' }, '他': { py:'tā', en:'he' }, '她': { py:'tā', en:'she' },
-      '这': { py:'zhè', en:'this' }, '那': { py:'nà', en:'that' }, '的': { py:'de', en:'poss.' }, '了': { py:'le', en:'asp.' },
-      '吗': { py:'ma', en:'?' }, '吧': { py:'ba', en:'sug.' }, '呢': { py:'ne', en:'?' }, '啊': { py:'a', en:'part.' },
-      '很': { py:'hěn', en:'very' }, '也': { py:'yě', en:'also' }, '都': { py:'dōu', en:'all' }, '还': { py:'hái', en:'still' },
-      '真': { py:'zhēn', en:'really' }, '不': { py:'bù', en:'not' }, '没': { py:'méi', en:'not' }, '别': { py:'bié', en:'don’t' },
-      '在': { py:'zài', en:'at/in' }, '是': { py:'shì', en:'be' }, '有': { py:'yǒu', en:'have' }, '和': { py:'hé', en:'and' },
-      '跟': { py:'gēn', en:'with' }, '大': { py:'dà', en:'big' }, '小': { py:'xiǎo', en:'small' }, '高': { py:'gāo', en:'tall' },
-      '矮': { py:'ǎi', en:'short' }, '多': { py:'duō', en:'many' }, '少': { py:'shǎo', en:'few' }, '快': { py:'kuài', en:'fast' },
-      '慢': { py:'màn', en:'slow' }, '冷': { py:'lěng', en:'cold' }, '热': { py:'rè', en:'hot' }, '远': { py:'yuǎn', en:'far' },
-      '近': { py:'jìn', en:'near' }, '新': { py:'xīn', en:'new' }, '旧': { py:'jiù', en:'old' }, '好': { py:'hǎo', en:'good' },
-      '忙': { py:'máng', en:'busy' }, '累': { py:'lèi', en:'tired' }, '贵': { py:'guì', en:'expensive' },
+      '这': { py:'zhè', en:'this' }, '那': { py:'nà', en:'that' }, '的': { py:'de', en:'poss.' }, '得': { py:'de', en:'comp.' },
+      '地': { py:'de', en:'adv.' }, '了': { py:'le', en:'asp.' }, '吗': { py:'ma', en:'?' }, '吧': { py:'ba', en:'sug.' },
+      '呢': { py:'ne', en:'?' }, '啊': { py:'a', en:'part.' }, '很': { py:'hěn', en:'very' }, '也': { py:'yě', en:'also' },
+      '都': { py:'dōu', en:'all' }, '还': { py:'hái', en:'still' }, '真': { py:'zhēn', en:'really' }, '不': { py:'bù', en:'not' },
+      '没': { py:'méi', en:'not' }, '别': { py:'bié', en:'don’t' }, '在': { py:'zài', en:'at/in' }, '是': { py:'shì', en:'be' },
+      '有': { py:'yǒu', en:'have' }, '和': { py:'hé', en:'and' }, '跟': { py:'gēn', en:'with' }, '又': { py:'yòu', en:'and/again' },
+      '大': { py:'dà', en:'big' }, '小': { py:'xiǎo', en:'small' }, '高': { py:'gāo', en:'tall' }, '矮': { py:'ǎi', en:'short' },
+      '多': { py:'duō', en:'many' }, '少': { py:'shǎo', en:'few' }, '快': { py:'kuài', en:'fast' }, '慢': { py:'màn', en:'slow' },
+      '冷': { py:'lěng', en:'cold' }, '热': { py:'rè', en:'hot' }, '远': { py:'yuǎn', en:'far' }, '近': { py:'jìn', en:'near' },
+      '新': { py:'xīn', en:'new' }, '旧': { py:'jiù', en:'old' }, '好': { py:'hǎo', en:'good' }, '忙': { py:'máng', en:'busy' },
+      '累': { py:'lèi', en:'tired' }, '贵': { py:'guì', en:'expensive' }, '饿': { py:'è', en:'hungry' }, '渴': { py:'kě', en:'thirsty' },
       '吃': { py:'chī', en:'eat' }, '喝': { py:'hē', en:'drink' }, '看': { py:'kàn', en:'look' }, '想': { py:'xiǎng', en:'want' },
       '点': { py:'diǎn', en:'order' }, '写': { py:'xiě', en:'write' }, '读': { py:'dú', en:'read' }, '飞': { py:'fēi', en:'fly' },
       '去': { py:'qù', en:'go' }, '来': { py:'lái', en:'come' }, '买': { py:'mǎi', en:'buy' }, '做': { py:'zuò', en:'do' },
       '菜': { py:'cài', en:'dish' }, '家': { py:'jiā', en:'home' }, '里': { py:'lǐ', en:'inside' }, '上': { py:'shàng', en:'on' },
-      '姐': { py:'jiě', en:'sis.' }, '哥': { py:'gē', en:'bro.' }, '个': { py:'gè', en:'MW' }, '水': { py:'shuǐ', en:'water' },
-      '饭': { py:'fàn', en:'meal' }, '肉': { py:'ròu', en:'meat' }, '鱼': { py:'yú', en:'fish' }, '茶': { py:'chá', en:'tea' },
-      '书': { py:'shū', en:'book' }, '钱': { py:'qián', en:'money' }, '一': { py:'yī', en:'one' }
+      '下': { py:'xià', en:'down' }, '姐': { py:'jiě', en:'sis.' }, '哥': { py:'gē', en:'bro.' }, '个': { py:'gè', en:'MW' },
+      '水': { py:'shuǐ', en:'water' }, '饭': { py:'fàn', en:'meal' }, '肉': { py:'ròu', en:'meat' }, '鱼': { py:'yú', en:'fish' },
+      '茶': { py:'chá', en:'tea' }, '书': { py:'shū', en:'book' }, '钱': { py:'qián', en:'money' }, '一': { py:'yī', en:'one' }
     };
+
+    // High-frequency HSK 1-3 single-character pinyin fallback map so Hanzi never leaks into pinyin
+    const CHAR_PY_MAP = {
+      '王':'wáng','李':'lǐ','张':'zhāng','刘':'liú','陈':'chén','杨':'yáng','黄':'huáng','赵':'zhào','周':'zhōu','吴':'wú',
+      '白':'bái','林':'lín','高':'gāo','马':'mǎ','孙':'sūn','雪':'xuě','月':'yuè','文':'wén','明':'míng','华':'huá',
+      '飞':'fēi','同':'tóng','乐':'lè','语':'yǔ','东':'dōng','西':'xī','南':'nán','北':'běi','中':'zhōng','国':'guó',
+      '人':'rén','口':'kǒu','手':'shǒu','目':'mù','耳':'ěr','心':'xīn','身':'shēn','头':'tóu','眼':'yǎn','睛':'jīng',
+      '爸':'bà','妈':'mā','哥':'gē','姐':'jiě','弟':'dì','妹':'mèi','爷':'yé','奶':'nǎi','儿':'ér','女':'nǚ','男':'nán',
+      '孩':'hái','老':'lǎo','师':'shī','学':'xué','生':'shēng','校':'xiào','班':'bān','同':'tóng','友':'yǒu','朋':'péng',
+      '一':'yī','二':'èr','三':'sān','四':'sì','五':'wǔ','六':'liù','七':'qī','八':'bā','九':'jiǔ','十':'shí','两':'liǎng',
+      '百':'bǎi','千':'qiān','万':'wàn','零':'líng','半':'bàn','第':'dì','次':'cì','年':'nián','季':'jì','春':'chūn',
+      '夏':'xià','秋':'qiū','冬':'dōng','日':'rì','天':'tiān','星':'xīng','期':'qī','午':'wǔ','早':'zǎo','晚':'wǎn',
+      '今':'jīn','昨':'zuó','现':'xiàn','分':'fēn','秒':'miǎo','刻':'kè','钟':'zhōng','久':'jiǔ','时':'shí','候':'hòu',
+      '间':'jiān','前':'qián','后':'hòu','左':'zuǒ','右':'yòu','外':'wài','内':'nèi','旁':'páng','边':'biān','面':'miàn',
+      '条':'tiáo','件':'jiàn','本':'běn','张':'zhāng','只':'zhī','杯':'bēi','瓶':'píng','碗':'wǎn','块':'kuài','元':'yuán',
+      '毛':'máo','斤':'jīn','位':'wèi','些':'xiē','双':'shuāng','种':'zhǒng','套':'tào','支':'zhī','把':'bǎ','辆':'liàng',
+      '家':'jiā','房':'fáng','门':'mén','窗':'chuāng','床':'chuáng','桌':'zhuō','椅':'yǐ','灯':'dēng','厨':'chú','厅':'tīng',
+      '楼':'lóu','馆':'guǎn','宾':'bīn','院':'yuàn','医':'yī','药':'yào','店':'diàn','市':'shì','超':'chāo','银':'yín',
+      '行':'háng','场':'chǎng','公':'gōng','园':'yuán','路':'lù','站':'zhàn','车':'chē','船':'chuán','机':'jī','票':'piào',
+      '饭':'fàn','菜':'cài','单':'dān','汤':'tāng','米':'mǐ','饺':'jiǎo','包':'bāo','蛋':'dàn','鸡':'jī','鸭':'yā',
+      '牛':'niú','羊':'yáng','猪':'zhū','鱼':'yú','虾':'xiā','肉':'ròu','果':'guǒ','苹':'píng','瓜':'guā','梨':'lí',
+      '奶':'nǎi','咖':'kā','啡':'fēi','茶':'chá','绿':'lǜ','红':'hóng','蓝':'lán','黑':'hēi','灰':'huī','黄':'huáng',
+      '酒':'jiǔ','饮':'yǐn','料':'liào','甜':'tián','酸':'suān','苦':'kǔ','辣':'là','咸':'xián','香':'xiāng','鲜':'xiān',
+      '饿':'è','渴':'kě','饱':'bǎo','胖':'pàng','瘦':'shòu','长':'cháng','短':'duǎn','宽':'kuān','窄':'zhǎi','重':'zhòng',
+      '轻':'qīng','深':'shēn','浅':'qiǎn','软':'ruǎn','硬':'yìng','干':'gān','湿':'shī','净':'jìng','脏':'zāng','凉':'liáng',
+      '暖':'nuǎn','晴':'qíng','阴':'yīn','风':'fēng','雨':'yǔ','云':'yún','电':'diàn','视':'shì','影':'yǐng','脑':'nǎo',
+      '话':'huà','音':'yīn','歌':'gē','舞':'wǔ','画':'huà','球':'qiú','泳':'yǒng','跑':'pǎo','步':'bù','走':'zǒu',
+      '跳':'tiào','爬':'pá','山':'shān','海':'hǎi','河':'hé','湖':'hú','草':'cǎo','原':'yuán','树':'shù','花':'huā',
+      '猫':'māo','狗':'gǒu','鸟':'niǎo','骑':'qí','开':'kāi','关':'guān','起':'qǐ','坐':'zuò','站':'zhàn','躺':'tǎng',
+      '睡':'shuì','觉':'jiào','醒':'xǐng','洗':'xǐ','穿':'chuān','戴':'dài','拿':'ná','放':'fàng','送':'sòng','接':'jiē',
+      '找':'zhǎo','带':'dài','帮':'bāng','助':'zhù','给':'gěi','借':'jiè','还':'huán','换':'huàn','卖':'mài','付':'fù',
+      '请':'qǐng','问':'wèn','答':'dá','说':'shuō','讲':'jiǎng','聊':'liáo','听':'tīng','懂':'dǒng','认':'rèn','识':'shi',
+      '知':'zhī','道':'dào','记':'jì','忘':'wàng','思':'sī','念':'niàn','爱':'ài','恨':'hèn','怕':'pà','急':'jí',
+      '笑':'xiào','哭':'kū','唱':'chàng','玩':'wán','旅':'lǚ','游':'yóu','住':'zhù','搬':'bān','进':'jìn','出':'chū',
+      '回':'huí','过':'guò','到':'dào','离':'lí','近':'jìn','远':'yuǎn','慢':'màn','快':'kuài','早':'zǎo','晚':'wǎn',
+      '贵':'guì','便':'pián','宜':'yi','漂':'piào','亮':'liàng','美':'měi','帅':'shuài','酷':'kù','聪':'cōng','笨':'bèn',
+      '错':'cuò','对':'duì','难':'nán','易':'yì','简':'jiǎn','特':'tè','别':'bié','样':'yàng','跟':'gēn','比':'bǐ',
+      '把':'bǎ','被':'bèi','让':'ràng','从':'cóng','向':'xiàng','往':'wǎng','替':'tì','为':'wèi','因':'yīn','所':'suǒ',
+      '虽':'suī','然':'rán','但':'dàn','而':'ér','且':'qiě','或':'huò','者':'zhě','因':'yīn','如':'rú','先':'xiān',
+      '再':'zài','就':'jiù','才':'cái','刚':'gāng','已':'yǐ','经':'jīng','常':'cháng','总':'zǒng','每':'měi','各':'gè',
+      '全':'quán','部':'bù','最':'zuì','更':'gèng','极':'jí','越':'yuè','非':'fēi','太':'tài','挺':'tǐng','比':'bǐ',
+      '较':'jiào','真':'zhēn','假':'jiǎ','实':'shí','定':'dìng','许':'xǔ','能':'néng','会':'huì','须':'xū','必':'bì',
+      '应':'yīng','该':'gāi','愿':'yuàn','希':'xī','望':'wàng','打':'dǎ','扫':'sǎo','擦':'cā','做':'zuò','办':'bàn',
+      '备':'bèi','准':'zhǔn','结':'jié','束':'shù','始':'shǐ','换':'huàn','检':'jiǎn','查':'chá','修':'xiū','坏':'huài',
+      '掉':'diào','丢':'diū','赢':'yíng','输':'shū','成':'chéng','功':'gōng','努':'nǔ','力':'lì','加':'jiā','减':'jiǎn',
+      '练':'liàn','习':'xí','复':'fù','预':'yù','考':'kǎo','试':'shì','题':'tí','汉':'hàn','字':'zì','词':'cí',
+      '句':'jù','课':'kè','写':'xiě','读':'dú','念':'niàn','翻':'fān','译':'yì','衣':'yī','服':'fú','裤':'kù',
+      '裙':'qún','鞋':'xié','袜':'wà','帽':'mào','包':'bāo','伞':'sǎn','镜':'jìng','表':'biǎo','书':'shū','笔':'bǐ',
+      '纸':'zhǐ','本':'běn','相':'xiàng','客':'kè','气':'qì','礼':'lǐ','物':'wù','祝':'zhù','贺':'hè','节':'jié',
+      '生':'shēng','病':'bìng','疼':'téng','痛':'tòng','发':'fā','烧':'shāo','感':'gǎn','冒':'mào','休':'xiū','息':'xī',
+      '兴':'xìng','趣':'qù','欢':'huān','迎':'yíng','谢':'xiè','再':'zài','见':'jiàn','您':'nín','咱':'zán','们':'men',
+      '它':'tā','谁':'shéi','哪':'nǎ','怎':'zěn','什':'shén','么':'me','几':'jǐ','自':'zì','己':'jǐ','互':'hù'
+    };
+
+    function getCharPinyin(ch, vocabList, extraLex) {
+      if (extraLex && extraLex[ch]?.py) return extraLex[ch].py;
+      const vHit = (vocabList || []).find(v => v.word === ch && v.pinyin);
+      if (vHit) return vHit.pinyin;
+      if (typeof BUILTIN_CHAR_DICT !== 'undefined' && BUILTIN_CHAR_DICT[ch]?.py) return BUILTIN_CHAR_DICT[ch].py;
+      const l42 = (typeof LESSON_4_2 !== 'undefined' ? LESSON_4_2.hanzi : []).find(h => h.char === ch);
+      if (l42?.pinyin) return l42.pinyin;
+      const l41 = (typeof LESSON_4_1 !== 'undefined' ? LESSON_4_1.hanzi : []).find(h => h.char === ch);
+      if (l41?.pinyin) return l41.pinyin;
+      if (HSK_MINI_LEX[ch]?.py) return HSK_MINI_LEX[ch].py;
+      return CHAR_PY_MAP[ch] || '';
+    }
 
     // Built-in character breakdown library for imported HSK words (plus dynamic fallback for any character)
     const BUILTIN_CHAR_DICT = {
@@ -4689,7 +5056,7 @@
           tokens.push({ zh: hit, py: dict[hit].py || '', tr: { en: dict[hit].en || '' } });
           i += hit.length;
         } else {
-          // Group consecutive unknown characters into a single token
+          // Group consecutive unknown characters into a single token, filling pinyin char-by-char
           let j = i + 1;
           while (j < clean.length && !/[\s，。？！、；：“”‘’（）().,?!;:"'—_]+/.test(clean[j])) {
             let nextHit = false;
@@ -4699,7 +5066,9 @@
             if (nextHit) break;
             j++;
           }
-          tokens.push({ zh: clean.slice(i, j), py: '', tr: { en: '' } });
+          const span = clean.slice(i, j);
+          const spanPy = Array.from(span).map(c => /[\u4e00-\u9fff]/.test(c) ? getCharPinyin(c, vocabList, extraLex) : c).join('');
+          tokens.push({ zh: span, py: spanPy, tr: { en: '' } });
           i = j;
         }
       }
@@ -4715,37 +5084,144 @@
     }
 
     function buildDialoguePinyin(chunked, vocabList, extraLex) {
-      const clauses = chunked.split(/\s*\|\s*/).filter(Boolean);
+      const punctMap = { '、':',', '，':',', '。':'.', '？':'?', '！':'!', '；':';', '：':':', '（':'(', '）':')', '“':'"', '”':'"', '‘':"'", '’':"'" };
+      const clauses = String(chunked || '').split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
       const dictParts = [];
-      const sandhiNotes = [];
+
       clauses.forEach(cl => {
-        const toks = tokenizeChinese(cl, vocabList, extraLex);
-        const punct = (cl.match(/[。？！?!]+$/) || [''])[0];
-        const comma = (!punct && /[，,、]$/.test(cl)) ? ',' : '';
-        const normP = punct === '？' ? '?' : punct === '！' ? '!' : punct === '。' ? '.' : comma;
-        const pToks = toks.map(t => t.py ? t.py.replace(/([āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüa-zA-Z]+)(?=[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü])/g, '$1 ') : t.zh);
-        const seg = pToks.filter(Boolean).join(' ');
-        if (seg) dictParts.push(seg + (normP ? ' ' + normP : ''));
+        const segs = cl.match(/[^、，,。？！?!；;：:（）()“”‘’]+|[、，,。？！?!；;：:（）()“”‘’]+/g) || [cl];
+        let clauseStr = '';
+        let openPending = false;
+        segs.forEach(sg => {
+          const trimmed = sg.trim();
+          if (!trimmed) return;
+          if (/^[、，,。？！?!；;：:（）()“”‘’]+$/.test(trimmed)) {
+            const normP = Array.from(trimmed).map(ch => punctMap[ch] || ch).join('');
+            const isOpen = /^[(\[]/.test(normP);
+            if (isOpen) {
+              clauseStr += (clauseStr ? ' ' : '') + normP;
+              openPending = true;
+            } else {
+              clauseStr += normP;
+              openPending = false;
+            }
+            return;
+          }
+          const toks = tokenizeChinese(trimmed, vocabList, extraLex);
+          const pToks = toks.map(t => {
+            // Strip any unmapped Hanzi defensively so Chinese characters never leak into pinyin
+            const cleaned = String(t.py || '').normalize('NFC').replace(/[\u4e00-\u9fff]/g, '').trim();
+            if (!cleaned) return '';
+            // Keep intentional word spaces (e.g., "Wáng Yīxuě"), normalize multi-spaces to single space
+            return cleaned.replace(/\s+/g, ' ');
+          }).filter(Boolean);
+          if (!pToks.length) return;
+          clauseStr += (clauseStr && !openPending ? ' ' : '') + pToks.join(' ');
+          openPending = false;
+        });
+        if (clauseStr) dictParts.push(clauseStr);
       });
-      let pinyinDict = dictParts.join(' | ');
+
+      const pinyinDict = dictParts.join(' | ');
       let pinyinSandhi = pinyinDict;
-      if (/hǎo\s*jiǔ/i.test(pinyinSandhi)) {
+      const sandhiNotes = [];
+      const addNote = (target, rule) => {
+        if (!sandhiNotes.some(n => n.target === target && n.rule === rule)) sandhiNotes.push({ target, rule });
+      };
+      if (/hǎo(\s*)jiǔ/i.test(pinyinSandhi)) {
         pinyinSandhi = pinyinSandhi.replace(/hǎo(\s*)jiǔ/gi, 'háo$1jiǔ');
-        sandhiNotes.push({ target:'háo', rule:'好久: 3rd+3rd tone sandhi → háo' });
+        addNote('háo', '好久: 3rd+3rd tone sandhi → háo');
       }
-      if (/kě\s*yǐ/i.test(pinyinSandhi)) {
+      if (/kě(\s*)yǐ/i.test(pinyinSandhi)) {
         pinyinSandhi = pinyinSandhi.replace(/kě(\s*)yǐ/gi, 'ké$1yǐ');
-        sandhiNotes.push({ target:'ké', rule:'可以: 3rd+3rd tone sandhi → ké' });
+        addNote('ké', '可以: 3rd+3rd tone sandhi → ké');
       }
-      if (/yǒu\s*diǎnr/i.test(pinyinSandhi)) {
+      if (/yǒu(\s*)diǎnr/i.test(pinyinSandhi)) {
         pinyinSandhi = pinyinSandhi.replace(/yǒu(\s*)diǎnr/gi, 'yóu$1diǎnr');
-        sandhiNotes.push({ target:'yóu', rule:'有点儿: 3rd+3rd tone sandhi → yóu' });
+        addNote('yóu', '有点儿: 3rd+3rd tone sandhi → yóu');
       }
-      if (/bù\s*duì|bù\s*shì|bù\s*yào|bù\s*kè/i.test(pinyinSandhi)) {
+      if (/wǒ(\s*)yě/i.test(pinyinSandhi)) {
+        pinyinSandhi = pinyinSandhi.replace(/wǒ(\s*)yě/gi, 'wó$1yě');
+        addNote('wó', '我也: 3rd+3rd tone sandhi → wó');
+      }
+      if (/\bbù(\s*)(duì|shì|yào|kè)/i.test(pinyinSandhi)) {
         pinyinSandhi = pinyinSandhi.replace(/\bbù(\s*)(duì|shì|yào|kè)/gi, 'bú$1$2');
-        sandhiNotes.push({ target:'bú', rule:'不 before 4th tone → bú' });
+        addNote('bú', '不 before 4th tone → bú');
+      }
+      if (/\byī(\s*)diǎnr/i.test(pinyinSandhi)) {
+        pinyinSandhi = pinyinSandhi.replace(/\byī(\s*)diǎnr/gi, 'yì$1diǎnr');
+        addNote('yì', '一点儿: 一 before 3rd tone → yì');
+      }
+      if (/\byī(\s*)(dìng|jiàn|yàng|gè)/i.test(pinyinSandhi)) {
+        pinyinSandhi = pinyinSandhi.replace(/\byī(\s*)(dìng|jiàn|yàng|gè)/gi, 'yí$1$2');
+        addNote('yí', '一 before 4th tone → yí');
       }
       return { pinyinDict, pinyinSandhi, sandhiNotes };
+    }
+
+    function hasBrokenPinyin(py) {
+      if (!py) return true;
+      if (/[\u4e00-\u9fff]/.test(py)) return true;
+      if (/(?:\b(?:b|p|m|f|d|t|n|l|g|k|h|j|q|x|zh|ch|sh|r|z|c|s|w|y|ji|qi|xi|di|ti|ni|li|bi|pi|mi|gi|ki|hi|ci|si|zi|shi|chi|zhi)|[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ][bcdfghjklmnpqrstvwxyz]+)\s+[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/i.test(py)) return true;
+      if (/\s+[,.;:?!]/.test(py)) return true;
+      return false;
+    }
+
+    function repairCustomCourse(course) {
+      if (!course || !String(course.id || '').startsWith('custom-')) return false;
+      let changed = false;
+      const vocab = course.vocab || [];
+      const extraLex = course.extraLex || {};
+      (course.dialogue || []).forEach(d => {
+        if (hasBrokenPinyin(d.pinyinDict) || hasBrokenPinyin(d.pinyinSandhi)) {
+          const py = buildDialoguePinyin(d.chunks, vocab, extraLex);
+          d.pinyinDict = py.pinyinDict;
+          d.pinyinSandhi = py.pinyinSandhi;
+          d.sandhiNotes = py.sandhiNotes;
+          changed = true;
+        }
+      });
+      ((course.grammar?.modes) || []).forEach(m => {
+        (m.examples || []).forEach(ex => {
+          if ((ex.gloss || []).some(gl => !gl.py || hasBrokenPinyin(gl.py))) {
+            ex.gloss = tokenizeChinese(ex.zh, vocab, extraLex);
+            changed = true;
+          }
+        });
+      });
+      ((course.grammar?.blocks) || []).forEach(b => {
+        if (b.ok && (!b.okPy || hasBrokenPinyin(b.okPy))) {
+          b.okPy = buildDialoguePinyin(b.ok, vocab, extraLex).pinyinDict;
+          changed = true;
+        }
+        (b.tiles || []).forEach(t => {
+          if (t.w && (!t.py || hasBrokenPinyin(t.py))) {
+            t.py = buildDialoguePinyin(t.w, vocab, extraLex).pinyinDict;
+            changed = true;
+          }
+        });
+      });
+      ((course.grammar?.drills) || []).forEach(dr => {
+        if (dr.s && (!dr.sPy || hasBrokenPinyin(dr.sPy))) {
+          dr.sPy = buildDialoguePinyin(dr.s, vocab, extraLex).pinyinDict;
+          changed = true;
+        }
+      });
+      (course.cloze || []).forEach(cl => {
+        if (hasBrokenPinyin(cl.fullPy)) {
+          cl.fullPy = buildDialoguePinyin(cl.before + cl.answer + cl.after, vocab, extraLex).pinyinSandhi;
+          changed = true;
+        }
+      });
+      (course.reorder || []).forEach(ro => {
+        (ro.chunks || []).forEach(ch => {
+          if (ch.w && (!ch.py || hasBrokenPinyin(ch.py))) {
+            ch.py = buildDialoguePinyin(ch.w, vocab, extraLex).pinyinSandhi;
+            changed = true;
+          }
+        });
+      });
+      return changed;
     }
 
     function buildHanziFromVocab(vocabList) {
@@ -4756,7 +5232,6 @@
         chars.forEach(ch => {
           if (seen.has(ch)) return;
           seen.add(ch);
-          const builtin = BUILTIN_CHAR_DICT[ch] || HZ_META[ch];
           if (BUILTIN_CHAR_DICT[ch]) {
             const b = BUILTIN_CHAR_DICT[ch];
             const wordInfo = b.words.map(w => {
@@ -4773,7 +5248,7 @@
             const hint = RADICAL_HINTS[rad] || 'Key component';
             out.push({
               char: ch,
-              pinyin: v.word.length === 1 ? (v.pinyin || '') : (v.pinyin || ''),
+              pinyin: v.word.length === 1 ? (v.pinyin || getCharPinyin(ch, vocabList)) : (getCharPinyin(ch, vocabList) || v.pinyin || ''),
               type: 'Component',
               strokes: 6,
               radical: rad,
@@ -4797,7 +5272,7 @@
         if (plain.length >= 4) pool.push({ text: plain, py: d.pinyinSandhi || d.pinyinDict || '', tr: d.tr });
       });
       ((lesson.grammar?.modes?.[0]?.examples) || []).forEach(ex => {
-        if (ex.zh && ex.zh.length >= 4) pool.push({ text: ex.zh, py: (ex.gloss || []).map(g => g.py).filter(Boolean).join(' '), tr: ex.tr });
+        if (ex.zh && ex.zh.length >= 4) pool.push({ text: ex.zh, py: buildDialoguePinyin(ex.zh, vocab, lesson.extraLex || {}).pinyinSandhi, tr: ex.tr });
       });
       const out = [];
       const usedWords = new Set();
@@ -4855,10 +5330,7 @@
         if (cleaned.length < 2 || cleaned.length > 6) return;
         seen.add(plain);
         items.push({
-          chunks: cleaned.map(w => {
-            const toks = tokenizeChinese(w, lesson.vocab, lesson.extraLex || {});
-            return { w, py: toks.map(t => t.py).filter(Boolean).join(' ') };
-          }),
+          chunks: cleaned.map(w => ({ w, py: buildDialoguePinyin(w, lesson.vocab, lesson.extraLex || {}).pinyinSandhi })),
           punct,
           full: plain,
           l1: l1 || { en: 'Arrange the chunks in natural Chinese order.' }
@@ -4921,7 +5393,7 @@
           slots,
           tiles: shuf,
           ok: ex.zh.replace(/[，。？！,.?!、\s]/g, ''),
-          okPy: toks.map(t => t.py).filter(Boolean).join(' ')
+          okPy: buildDialoguePinyin(ex.zh, vocabList, extraLex).pinyinDict
         };
       });
 
@@ -4930,20 +5402,20 @@
       if (/又.*又/.test(gp.titleZh + ' ' + gp.structureZh + ' ' + gp.titleEn)) {
         mistakes.push(
           {
-            bad: '我现在又饿和渴。', badPy: 'wǒ xiàn zài yòu è hé kě .',
-            fix: '我现在又饿又渴。', fixPy: 'wǒ xiàn zài yòu è yòu kě .',
+            bad: '我现在又饿和渴。', badPy: 'wǒ xiànzài yòu è hé kě.',
+            fix: '我现在又饿又渴。', fixPy: 'wǒ xiànzài yòu è yòu kě.',
             intent: { en: 'I am both hungry and thirsty now.' },
             why: { en: 'Repeat 又 before BOTH adjectives—never replace the second 又 with 和.' }
           },
           {
-            bad: '这个菜又很便宜又很好吃。', badPy: 'zhè ge cài yòu hěn pián yi yòu hěn hǎo chī .',
-            fix: '这个菜又便宜又好吃。', fixPy: 'zhè ge cài yòu pián yi yòu hǎo chī .',
+            bad: '这个菜又很便宜又很好吃。', badPy: 'zhège cài yòu hěn piányi yòu hěn hǎochī.',
+            fix: '这个菜又便宜又好吃。', fixPy: 'zhège cài yòu piányi yòu hǎochī.',
             intent: { en: 'The food here is both cheap and delicious.' },
             why: { en: 'Do NOT put 很 inside “又 + Adj. + 又 + Adj.”' }
           },
           {
-            bad: '那个女孩儿又高又漂亮了。', badPy: 'nà ge nǚ háir yòu gāo yòu piào liang le .',
-            fix: '那个女孩儿又高又漂亮。', fixPy: 'nà ge nǚ háir yòu gāo yòu piào liang .',
+            bad: '那个女孩儿又高又漂亮了。', badPy: 'nàge nǚháir yòu gāo yòu piàoliang le.',
+            fix: '那个女孩儿又高又漂亮。', fixPy: 'nàge nǚháir yòu gāo yòu piàoliang.',
             intent: { en: 'That girl is both tall and pretty.' },
             why: { en: 'Simple descriptive traits with 又…又… usually do not take sentence-final 了.' }
           }
@@ -4955,7 +5427,7 @@
         py: dr.hintPy || '',
         l1: dr.hintEn ? { en: `Hint: ${dr.hintEn}` } : { en: gp.drillsTitle || 'Rewrite / complete using the grammar pattern.' },
         s: dr.answer || '',
-        sPy: dr.answer ? tokenizeChinese(dr.answer, vocabList, extraLex).map(t => t.py).filter(Boolean).join(' ') : '',
+        sPy: dr.answer ? buildDialoguePinyin(dr.answer, vocabList, extraLex).pinyinDict : '',
         sL1: { en: '' }
       }));
 
@@ -5697,6 +6169,7 @@ The coordinate complex sentence “又……又……” is used before adjectiv
       if (window.__STUDENT_EXPORT__?.course) {
         state.isStudentExport = true;
         state.viewMode = 'student';
+        repairCustomCourse(window.__STUDENT_EXPORT__.course);
         state.courses = [window.__STUDENT_EXPORT__.course];
         state.currentId = state.courses[0].id;
         state.lang = window.__STUDENT_EXPORT__.lang || 'en';
@@ -5718,7 +6191,12 @@ The coordinate complex sentence “又……又……” is used before adjectiv
           if (ss) state.srs = ss;
         } catch(e){}
         const customs = state.courses.filter(x => x && x.id !== LESSON_4_1.id && x.id !== LESSON_4_2.id);
+        let repaired = false;
+        customs.forEach(c => { if (repairCustomCourse(c)) repaired = true; });
         state.courses = [...customs, LESSON_4_2, LESSON_4_1];
+        if (repaired) {
+          try { localStorage.setItem(STORE_COURSES, JSON.stringify(state.courses)); } catch(e){}
+        }
         state.currentId = LESSON_4_2.id;
       }
       applyZoom();
